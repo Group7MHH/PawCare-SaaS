@@ -1,3 +1,9 @@
+/**
+ * NOTE SỬA - ADMIN/STAFF | TÓM TẮT CHI TIẾT LỊCH
+ * - Sửa nhãn dt và nội dung dd trong dl, tiêu đề dịch vụ và cảnh báo. Di chuyển cả div chứa dt/dd để đổi thứ tự trường. CSS: pc-appt-detail-top, pc-appt-detail-facts, pc-appt-alert.
+ * - Tab xử lý, hồ sơ, thanh toán nằm ở pages/AdminAppointments.tsx. Dữ liệu selected lấy từ lịch đang chọn.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {dateTime,money,type Appointment} from '../../lib/api';
 import {AppointmentProgress} from './AppointmentProgress';
 

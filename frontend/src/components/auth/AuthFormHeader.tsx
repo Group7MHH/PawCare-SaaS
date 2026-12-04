@@ -1,3 +1,9 @@
+/**
+ * NOTE SỬA - ĐĂNG NHẬP/ĐĂNG KÝ | TIÊU ĐỀ FORM
+ * - isLogin chọn nội dung đăng nhập hoặc đăng ký; sửa riêng hai vế của biểu thức điều kiện trong h2, p, span. Logo nhỏ ở au-mbrand.
+ * - CSS: auth-card, au-mbrand, eyebrow; không sửa hàm xác thực khi chỉ đổi chữ.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {PawPrint} from 'lucide-react';
 
 export function AuthFormHeader({isLogin}:{isLogin:boolean}){

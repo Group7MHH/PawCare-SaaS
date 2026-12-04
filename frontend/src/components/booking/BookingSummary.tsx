@@ -1,3 +1,9 @@
+/**
+ * NOTE SỬA - ĐẶT LỊCH | TÓM TẮT BÊN CẠNH
+ * - Sửa title của Panel, các nhãn và thứ tự trong summary-list, tổng tiền trong summary-total. Nội dung dữ liệu lấy từ props của Booking.tsx.
+ * - CSS: booking-aside, summary-pet, summary-list, summary-total, booking-help. Muốn đưa khung sang trái hoặc xuống dưới, sửa bố cục ở Booking.tsx.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {ShieldCheck} from 'lucide-react';
 import {money,type Pet,type Service} from '../../lib/api';
 import {PetAvatar} from '../PetAvatar';

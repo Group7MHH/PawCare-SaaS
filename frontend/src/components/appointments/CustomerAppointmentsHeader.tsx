@@ -1,3 +1,8 @@
+/**
+ * NOTE SỬA - CUSTOMER | TIÊU ĐỀ LỊCH HẸN
+ * - Sửa eyebrow/title/description trong PageTitle. Nút Đặt lịch mới được truyền từ pages/MyAppointments.tsx qua action; sửa chữ và Link ở trang cha.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import type {ReactNode} from 'react';
 import {PageTitle} from '../UI';
 

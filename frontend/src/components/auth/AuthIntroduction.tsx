@@ -1,3 +1,9 @@
+/**
+ * NOTE SỬA - ĐĂNG NHẬP | BANNER GIỚI THIỆU
+ * - Sửa h1/em, p, các dòng tính năng trong au-book và dòng bản quyền small. Chuyển từng div trong au-book để đổi thứ tự.
+ * - CSS: au-story, au-logo, au-book trong notebook.css hoặc stylesheet chung. Vị trí khối giới thiệu so với form: pages/AuthPage.tsx và auth-shell.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {PawPrint,CalendarCheck2,ClipboardList,Stethoscope} from 'lucide-react';
 
 export function AuthIntroduction(){
