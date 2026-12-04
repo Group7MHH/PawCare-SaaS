@@ -1,3 +1,10 @@
+/**
+ * NOTE SỬA - DÙNG CHUNG | THÔNG TIN CÁ NHÂN
+ * - Tiêu đề và thẻ hồ sơ ở components/profile. Form thông tin cơ bản và đổi mật khẩu nằm trong hai Panel tại return; đổi label, placeholder, button, title/sub ngay đây.
+ * - Đổi thứ tự các Field hoặc hai Panel bằng cách di chuyển nguyên khối; giữ form và onSubmit tương ứng. Muốn chuyển thẻ hồ sơ sang phải: đổi thứ tự hai div trong profile-grid và CSS cột.
+ * - AdminBankSettings embedded là phần ngân hàng chỉ dành cho Admin. Không bỏ điều kiện role hay xác thực mật khẩu. CSS profile-grid, profile-intro.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {ProfileIdentity} from '../components/profile/ProfileIdentity';
 import {ProfileHeader} from '../components/profile/ProfileHeader';
 import {useState,type FormEvent} from 'react';

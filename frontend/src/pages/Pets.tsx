@@ -1,3 +1,10 @@
+/**
+ * NOTE SỬA - CUSTOMER | HỒ SƠ THÚ CƯNG
+ * - Hai màn hình cùng file: PetsPage là danh sách, PetDetail là chi tiết. Tiêu đề ở PetsHeader/PetDetailHeader; form thêm/sửa ở PetEditor; thẻ ở PetRecordCard (components/pets).
+ * - Danh sách: tìm pc-pets-overview-strip, pc-pets-list-head, pc-pets-tools, pc-record-collection; chuyển nguyên khối để đổi vị trí. Đổi nhãn lọc loài trong tabs, giữ key. CSS: care-polish.css.
+ * - Chi tiết: tìm pet-detail-layout, pet-profile-cover, info-list và Panel lịch sử chăm sóc; đổi nhãn hoặc thứ tự div trong info-list. Đổi vị trí hai cột qua CSS hoặc chuyển khối con. Không bỏ kiểm tra quyền xóa hồ sơ/ghi nhận.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {PetRecordCard} from '../components/pets/PetRecordCard';
 import {PetEditor} from '../components/pets/PetEditor';
 import {PetDetailHeader} from '../components/pets/PetDetailHeader';

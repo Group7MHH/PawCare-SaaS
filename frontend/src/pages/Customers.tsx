@@ -1,3 +1,9 @@
+/**
+ * NOTE SỬA - ADMIN | KHÁCH HÀNG VÀ THÚ CƯNG
+ * - Tiêu đề: CustomersHeader. Các ô Metric và bảng trong return; tìm Panel hồ sơ khách hàng, SearchBox, TableWrap. Sửa chữ tiêu đề cột th và nội dung td; chuyển cặp tương ứng để đổi thứ tự.
+ * - Modal chi tiết khách hàng nằm ở điều kiện selected; sửa nhãn và thẻ thú cưng bên trong. Đổi kích thước/kiểu theo className của Modal và bảng. Không đổi ID gửi API.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {CustomersHeader} from '../components/customers/CustomersHeader';
 import {useState} from 'react';
 import {PetAvatar} from '../components/PetAvatar';

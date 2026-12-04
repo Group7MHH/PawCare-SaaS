@@ -1,3 +1,9 @@
+/**
+ * NOTE SỬA - CUSTOMER | DANH MỤC DỊCH VỤ
+ * - Tiêu đề/banner: CustomerServicesHeader; ba bước: ServiceBookingSteps; chân trang: CustomerServicesFooter (components/services). Đổi thứ tự bằng chuyển nguyên component trong return.
+ * - Tiêu đề danh mục: tìm pc-services-heading. Thẻ dịch vụ: components/ServiceCards.tsx; giá/giờ lấy API. CSS: care-polish.css, service-art-repair.css và notebook.css; tìm đúng className.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {useQuery} from '@tanstack/react-query';
 import {api,type Service} from '../lib/api';
 import {ServiceCards} from '../components/ServiceCards';

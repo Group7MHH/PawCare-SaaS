@@ -1,3 +1,10 @@
+/**
+ * NOTE SỬA - ADMIN | QUẢN LÝ TÀI KHOẢN
+ * - Tiêu đề: AccountsHeader. Tìm Panel danh sách tài khoản, SearchBox, TableWrap, pagination. Đổi thứ tự cột bằng chuyển th và td tương ứng trong map.
+ * - Modal quản lý tài khoản nằm dưới điều kiện selected; pc-account-summary là thông tin người dùng, pc-account-role là thao tác vai trò, các Field và nút xác nhận nằm trong từng khối. Có thể đổi chữ/spacing, không bỏ xác minh mật khẩu hay điều kiện canManage.
+ * - CSS: workflow-integrity.css, care-polish.css và stylesheet chung; tìm selector đang có hiệu lực. Giữ mutation roleChange/deleteAccount và kiểm tra dữ liệu.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {AccountsHeader} from '../components/accounts/AccountsHeader';
 import {useState} from 'react';
 import {useMutation,useQuery,useQueryClient} from '@tanstack/react-query';

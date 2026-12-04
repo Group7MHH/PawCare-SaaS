@@ -1,3 +1,10 @@
+/**
+ * NOTE SỬA - ĐĂNG NHẬP/ĐĂNG KÝ | FORM
+ * - Banner ở components/auth/AuthIntroduction.tsx, tiêu đề form ở AuthFormHeader.tsx. Đổi vị trí hai khu vực: chuyển nguyên khối trong auth-shell, kiểm tra CSS grid/flex.
+ * - Tìm form-stack: các label, placeholder, input và button. Di chuyển nguyên label để đổi thứ tự nhập; giữ điều kiện !isLogin cho trường đăng ký. auth-switch là liên kết đổi chế độ.
+ * - CSS: auth-shell, auth-card, auth-form-area trong notebook.css và CSS chung. Giữ required, pattern, minLength, submit/login/register.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {useState,type FormEvent} from 'react';
 import {Link,Navigate} from 'react-router-dom';
 import {ArrowRight,Eye,EyeOff,ShieldCheck,LoaderCircle} from 'lucide-react';

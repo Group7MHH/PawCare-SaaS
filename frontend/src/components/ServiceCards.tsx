@@ -1,3 +1,9 @@
+/**
+ * NOTE SỬA - DÙNG CHUNG | THẺ DỊCH VỤ
+ * - Tìm services.map, nội dung thẻ, tên, mô tả, giá và thời lượng. Thay vị trí các phần tử trong mỗi thẻ, giữ dữ liệu service và callback chọn.
+ * - CSS: tìm className đang dùng trong care-polish.css, pages.css và service-art-repair.css. Đổi số cột qua grid-template-columns. Component dùng cả danh mục và đặt lịch; kiểm tra cả hai sau khi sửa.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {useMemo,useState} from 'react';
 import {Link} from 'react-router-dom';
 import {ArrowRight,Check} from 'lucide-react';
