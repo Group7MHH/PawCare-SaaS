@@ -8,7 +8,7 @@ export function AdminDashboardHeader(){
   <header className="nb-admin-intro nb-enter">
    <div>
     <span className="nb-overline"><span className="nb-overline-dot"/> PHÒNG ĐIỀU HÀNH · PAWCARE</span>
-    <h1>Toàn cảnh <em>vận hành.</em></h1>
+    <h1>Toàn cảnh <em>vận hành</em></h1>
     <p>Số liệu thực tế, công việc rõ ràng và mọi quyết định trong tầm tay.</p>
    </div>
    <div className="nb-admin-intro-art" aria-hidden="true"><AdminLedger/></div>
