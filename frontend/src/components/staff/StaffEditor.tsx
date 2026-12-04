@@ -1,3 +1,8 @@
+/**
+ * NOTE SỬA - ADMIN | FORM NHÂN VIÊN
+ * - Sửa title, Field label, placeholder và thứ tự các Field; giữ điều kiện tạo/sửa, dữ liệu form và save. Không thay quy tắc tài khoản hay quyền từ UI.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {useState,type FormEvent} from 'react';
 import {useMutation,useQueryClient} from '@tanstack/react-query';
 import {toast} from 'react-hot-toast';

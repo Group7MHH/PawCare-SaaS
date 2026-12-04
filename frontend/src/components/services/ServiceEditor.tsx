@@ -1,3 +1,9 @@
+/**
+ * NOTE SỬA - ADMIN | FORM THÊM/SỬA DỊCH VỤ
+ * - Sửa label, placeholder, title của Modal. Danh mục và danh sách thời lượng là các option; đổi quy tắc phải kiểm tra backend. Để đổi vị trí đơn giá/mô tả, chuyển cả Field.
+ * - Giá thật được cập nhật từ form qua save; giữ tên field, chuyển đổi kiểu số và validation.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {useState,type FormEvent} from 'react';
 import {useMutation,useQueryClient} from '@tanstack/react-query';
 import {toast} from 'react-hot-toast';

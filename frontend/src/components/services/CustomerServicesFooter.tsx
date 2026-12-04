@@ -1,3 +1,8 @@
+/**
+ * NOTE SỬA - CUSTOMER | CHÂN TRANG DỊCH VỤ
+ * - Sửa strong/small và chữ Link trong footer; chuyển nguyên div để đổi thứ tự. CSS: pc-service-footer. Giờ mở cửa hiển thị phải khớp quy tắc đặt lịch backend.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {Link} from 'react-router-dom';
 import {CalendarCheck,Clock3,ShieldCheck} from 'lucide-react';
 

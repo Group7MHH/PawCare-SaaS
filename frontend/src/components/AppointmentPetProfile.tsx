@@ -1,3 +1,9 @@
+/**
+ * NOTE SỬA - ADMIN/STAFF | HỒ SƠ THÚ CƯNG TRONG LỊCH
+ * - Sửa h3, nhãn thông tin hồ sơ và các trường lịch sử chăm sóc; dữ liệu thật từ petId. Di chuyển nguyên khối JSX trong phần hồ sơ để đổi thứ tự.
+ * - CSS: pc-appointment-pet và các class con; vị trí tab tại pages/AdminAppointments.tsx. Giữ điều kiện truy cập và chỉ đọc.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {useQuery} from '@tanstack/react-query';
 import {PetAvatar} from './PetAvatar';
 import {Loading,ErrorNotice} from './UI';

@@ -1,3 +1,8 @@
+/**
+ * NOTE SỬA - ADMIN | TIÊU ĐỀ THÀNH VIÊN
+ * - Sửa eyebrow/title/description; nút quản lý tài khoản được truyền qua action từ pages/Team.tsx.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import type {ReactNode} from 'react';
 import {PageTitle} from '../UI';
 
