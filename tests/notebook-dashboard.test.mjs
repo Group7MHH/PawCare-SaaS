@@ -25,7 +25,7 @@ test('Staff dashboard shows only work assigned by Admin',()=>{
  assert.ok(!page.includes("queryKey:['staff-pool']"));
 });
 test('Admin operations uses actual dashboard, status, series, and exception data',()=>{
- const page=read('frontend/src/pages/AdminDashboard.tsx');
+ const page=[read('frontend/src/pages/AdminDashboard.tsx'),read('frontend/src/components/dashboard/AdminDashboardHeader.tsx'),read('frontend/src/components/dashboard/AdminRevenue.tsx'),read('frontend/src/components/dashboard/RevenueGraph.tsx'),read('frontend/src/components/dashboard/AdminRecentAppointments.tsx'),read('frontend/src/components/dashboard/AdminCareProgress.tsx'),read('frontend/src/components/dashboard/AdminCompletedAppointments.tsx')].join('\n');
  for(const token of ["api<Stats>('/dashboard')",'/appointments?overdue=true','stats.revenue','stats.collected','series?.find','recentCompleted','statuses?.filter'])assert.ok(page.includes(token),token);
  assert.ok(page.includes('nb-revenue-graph'));
  assert.ok(!page.includes('nb-admin-figures'));

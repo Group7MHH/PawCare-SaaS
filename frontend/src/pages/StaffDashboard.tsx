@@ -2,7 +2,7 @@ import {Link} from 'react-router-dom';
 import {useQuery} from '@tanstack/react-query';
 import {api,type Appointment} from '../lib/api';
 import {Badge,Loading,ErrorNotice,Empty} from '../components/UI';
-import {StaffCareDesk,PawcareMark} from '../components/BrandArtwork';
+import {StaffDashboardHeader} from '../components/dashboard/StaffDashboardHeader';
 import {ArrowRight,ArrowUpRight,CalendarCheck2,ChevronRight,Clock3,HandHeart} from 'lucide-react';
 
 const dayLabel=(iso:string)=>new Date(iso).toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit',timeZone:'Asia/Ho_Chi_Minh'});
@@ -37,7 +37,7 @@ export function StaffDashboard(){
   return priority(a)-priority(b)||a.starts_at.localeCompare(b.starts_at);
  }).slice(0,5);
  return <div className="nb-dashboard nb-staff-dashboard">
-  <header className="nb-staff-header nb-enter"><div className="nb-staff-header-copy"><span className="nb-overline"><span className="nb-overline-dot"/> SỔ TRỰC · HÔM NAY</span><h1>Cùng nhau chăm sóc<br/><em>những người bạn nhỏ.</em></h1><p>Admin phân công lịch; bạn tiếp nhận, chăm sóc và ghi kết quả cho thú cưng.</p><Link className="nb-action-primary" to="/staff/appointments">Mở bàn công việc <ArrowUpRight size={18}/></Link></div><div className="nb-staff-header-art nb-care-illustration" aria-hidden="true"><StaffCareDesk/><span className="nb-staff-art-label"><PawcareMark size={15}/> MADE WITH CARE</span></div></header>
+  <StaffDashboardHeader/>
   <div className="nb-staff-figures nb-enter" aria-label="Tổng quan công việc"><div><span className="nb-staff-num-index">01</span><strong>{pending.length+inProgress}</strong><small>Lịch cần xử lý</small></div><div><span className="nb-staff-num-index amber">02</span><strong>{pending.length}</strong><small>Chờ xác nhận</small></div><div><span className="nb-staff-num-index blue">03</span><strong>{upcoming.length}</strong><small>Sắp tới</small></div><div><span className="nb-staff-num-index green">04</span><strong>{inProgress}</strong><small>Đang chăm sóc</small></div></div>
   <div className="nb-staff-workspace">
    <section className="nb-paper-panel nb-staff-inbox nb-enter"><div className="nb-section-heading"><div><span className="nb-section-kicker">01 / CÔNG VIỆC</span><h2>Lịch Admin đã giao</h2><p>Nhấn vào lịch được giao để tiếp nhận hoặc cập nhật tiến độ chăm sóc.</p></div><Link className="nb-section-link" to="/staff/appointments">Tất cả <ArrowUpRight size={16}/></Link></div>

@@ -2,7 +2,7 @@ import {Link} from 'react-router-dom';
 import {ArrowRight,ArrowUpRight,CalendarDays,CalendarPlus,CreditCard,PawPrint,Scissors} from 'lucide-react';
 import {useAuth} from '../lib/auth';
 import {CompanionCover,PawcareMark} from '../components/BrandArtwork';
-import {greeting} from '../lib/greeting';
+import {CustomerDashboardHeader} from '../components/dashboard/CustomerDashboardHeader';
 
 /**
  * Customer dashboard is intentionally action-focused.
@@ -19,13 +19,7 @@ export function Overview(){
  const {user}=useAuth();
  const firstName=user?.full_name.trim().split(/\s+/).slice(-1)[0]||'bạn';
  return <div className="nb-dashboard nb-customer-dashboard pc-customer-home">
-  <header className="nb-intro nb-enter">
-   <div><span className="nb-overline"><span className="nb-overline-dot"/> TỔNG QUAN KHÁCH HÀNG</span>
-    <h1>{greeting()}, {firstName}<span className="nb-hello-mark">.</span></h1>
-    <p>Chào mừng trở lại PawCare. Bạn muốn chăm sóc bé như thế nào hôm nay?</p>
-   </div>
-   
-  </header>
+  <CustomerDashboardHeader firstName={firstName}/>
 
   <section className="nb-customer-cover nb-enter" aria-label="Bắt đầu chăm sóc thú cưng">
    <div className="nb-cover-copy">
