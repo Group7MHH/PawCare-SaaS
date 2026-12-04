@@ -1,10 +1,11 @@
+import {AccountsHeader} from '../components/accounts/AccountsHeader';
 import {useState} from 'react';
 import {useMutation,useQuery,useQueryClient} from '@tanstack/react-query';
 import {toast} from 'react-hot-toast';
 import {ChevronLeft,ChevronRight,KeyRound,ShieldAlert,UserCheck} from 'lucide-react';
 import {api,errorMessage,json} from '../lib/api';
 import {useAuth} from '../lib/auth';
-import {Empty,ErrorNotice,Field,Loading,Modal,PageTitle,Panel,SearchBox,TableWrap} from '../components/UI';
+import {Empty,ErrorNotice,Field,Loading,Modal,Panel,SearchBox,TableWrap} from '../components/UI';
 
 type Account={
  id:number;full_name:string;email:string;phone:string|null;address:string|null;
@@ -78,7 +79,7 @@ export function Accounts(){
  const canManage=selected&&selected.id!==user?.id&&selected.role!=='admin';
  const isBusy=roleChange.isPending||deleteAccount.isPending;
  return <>
-  <PageTitle eyebrow="QUẢN TRỊ TÀI KHOẢN" title="Quản lý tài khoản" description="Xem tài khoản trong cửa hàng. Admin chỉ có thể thu hồi quyền Staff hoặc xóa tài khoản theo quy trình xác nhận."/>
+  <AccountsHeader/>
   <Panel title="Danh sách tài khoản" sub="Mật khẩu được lưu an toàn bằng mã băm. Admin không thể truy cập hay thay đổi mật khẩu người dùng.">
    <div className="table-toolbar"><SearchBox value={search} onChange={value=>{setSearch(value);setPage(1);}} placeholder="Tìm theo họ tên hoặc email"/><span className="muted-text" title="Ưu tiên Admin, Staff, Customer; trong từng nhóm sắp theo tên và số tăng dần">{list.data?.total||0} tài khoản · Admin → Staff → Customer</span></div>
    {list.isLoading?<Loading/>:list.error?<ErrorNotice message={errorMessage(list.error)}/>:
