@@ -1,3 +1,4 @@
+import {readPageSource} from './helpers/read-page-source.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -33,7 +34,7 @@ test('permanent service deletion handles bookings where service is not first',()
  assert.match(api,/UPDATE care_records SET appointment_id=NULL/);
 });
 test('booking screen selects multiple services and displays the real total',()=>{
- const ui=read('frontend/src/pages/Booking.tsx');
+ const ui=readPageSource('frontend/src/pages/Booking.tsx');
  assert.match(ui,/serviceIds,setServiceIds/);
  assert.match(ui,/service_ids:serviceIds/);
  assert.match(ui,/totalPrice=selected\.reduce/);
@@ -43,7 +44,7 @@ test('booking screen selects multiple services and displays the real total',()=>
 
 test('booking service count follows the active catalogue; duration and unique IDs remain validated',()=>{
  const api=read('backend/src/routes/appointments.ts');
- const booking=read('frontend/src/pages/Booking.tsx');
+ const booking=readPageSource('frontend/src/pages/Booking.tsx');
  const cards=read('frontend/src/components/ServiceCards.tsx');
  assert.ok(api.includes('service_ids:z.array(z.number().int().positive()).min(1).optional()'));
  assert.ok(api.includes('service_ids:z.string().max(2048).regex(/^\\d+(,\\d+)*$/).optional()'));

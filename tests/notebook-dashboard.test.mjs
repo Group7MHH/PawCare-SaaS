@@ -1,3 +1,4 @@
+import {readPageSource} from './helpers/read-page-source.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -10,13 +11,13 @@ test('Notebook sidebar preserves role navigation and accessible logout',()=>{
  assert.doesNotMatch(layout,/pawcare:notebook-collapsed|nb-collapsed|nb-collapse-toggle|<Menu/);
 });
 test('Customer dashboard uses direct actions without duplicated pet or appointment widgets',()=>{
- const page=read('frontend/src/pages/Overview.tsx');
+ const page=readPageSource('frontend/src/pages/Overview.tsx');
  for(const token of ['nb-customer-cover','pc-home-shortcuts','pc-home-shortcut','/my-appointments','/book','/pets','/payments','/services'])assert.ok(page.includes(token),token);
  for(const unused of ['nb-pet-album','nb-appointment-section','nb-journey','nb-ticket','nb-timeline',"api<{items:Pet[]}>('/pets')","api<Stats>('/dashboard')"])assert.ok(!page.includes(unused),unused);
  assert.doesNotMatch(page,/mũi tiêm cần nhắc lại|ngày tiêm giả|khách hàng mẫu/);
 });
 test('Staff dashboard shows only work assigned by Admin',()=>{
- const page=read('frontend/src/pages/StaffDashboard.tsx');
+ const page=readPageSource('frontend/src/pages/StaffDashboard.tsx');
  assert.ok(page.includes('/appointments?active_work=true'));
  assert.ok(page.includes("queryKey:['staff-work']"));
  assert.ok(page.includes('Lịch Admin đã giao'));

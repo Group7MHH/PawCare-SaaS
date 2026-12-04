@@ -1,3 +1,4 @@
+import {readPageSource} from './helpers/read-page-source.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -19,7 +20,7 @@ test('staff cannot delete records by another author or automatic appointment rec
 });
 test('Admin bank changes require password reauthentication and customer cannot see private reconciliation notes',()=>{
  const payments=read('backend/src/routes/payments.ts');
- const frontend=read('frontend/src/pages/AdminBankSettings.tsx');
+ const frontend=readPageSource('frontend/src/pages/AdminBankSettings.tsx');
  assert.ok(payments.includes("bcrypt.compare(data.admin_password,adminAccount.password_hash)"));
  assert.ok(frontend.includes('admin_password:adminPassword'));
  assert.ok(frontend.includes('type="password"'));
@@ -39,7 +40,7 @@ test('bank confirmation demo keeps actor and audit without requiring reference o
 test('dashboard distinguishes cash collected from completed services; next booking is queried globally',()=>{
  const backend=read('backend/src/routes/management.ts');
  const admin=[read('frontend/src/pages/AdminDashboard.tsx'),read('frontend/src/components/dashboard/AdminDashboardHeader.tsx'),read('frontend/src/components/dashboard/AdminRevenue.tsx'),read('frontend/src/components/dashboard/RevenueGraph.tsx'),read('frontend/src/components/dashboard/AdminRecentAppointments.tsx'),read('frontend/src/components/dashboard/AdminCareProgress.tsx'),read('frontend/src/components/dashboard/AdminCompletedAppointments.tsx')].join('\n');
- const overview=read('frontend/src/pages/Overview.tsx');
+ const overview=readPageSource('frontend/src/pages/Overview.tsx');
  assert.ok(backend.includes("SUM(p.amount) FILTER(WHERE p.status='paid')"));
  assert.ok(backend.includes('collected:finance.collected'));
  assert.ok(admin.includes('stats.collected'));
@@ -61,7 +62,7 @@ test('service name snapshot is written at booking, preserved historically and sh
 });
 test('overdue bookings are visibly flagged for Admin, without silently cancelling orders',()=>{
  const appointments=read('backend/src/routes/appointments.ts');
- const screen=read('frontend/src/pages/AdminAppointments.tsx');
+ const screen=readPageSource('frontend/src/pages/AdminAppointments.tsx');
  assert.ok(appointments.includes('is_overdue:overdue'));
  assert.ok(appointments.includes("a.status IN ('pending','confirmed') AND a.starts_at < now()"));
  assert.ok(screen.includes('a.is_overdue'));

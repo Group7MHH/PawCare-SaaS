@@ -1,3 +1,4 @@
+import {readPageSource} from './helpers/read-page-source.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -7,7 +8,7 @@ test('Admin manages receiving bank through a protected interface, not Render var
  const app=read('frontend/src/main.tsx');
  const nav=read('frontend/src/components/Layout.tsx');
  const route=read('backend/src/routes/payments.ts');
- const page=read('frontend/src/pages/AdminBankSettings.tsx');
+ const page=readPageSource('frontend/src/pages/AdminBankSettings.tsx');
  assert.ok(app.includes('<Route path="/admin/payment-settings" element={<AdminOnly><Navigate to="/profile" replace/></AdminOnly>}/>'));
  assert.ok(read('frontend/src/pages/Profile.tsx').includes("{user?.role==='admin'&&<AdminBankSettings embedded/>}"));
  assert.ok(!nav.includes("to:'/admin/payment-settings'"));
@@ -34,8 +35,8 @@ test('bank settings migration snapshots transfer recipient and preserves older b
 });
 test('Staff only views assigned payment status; Admin handles all confirmations and refunds',()=>{
  const backend=read('backend/src/routes/appointments.ts');
- const screen=read('frontend/src/pages/AdminAppointments.tsx');
- const dashboard=read('frontend/src/pages/StaffDashboard.tsx');
+ const screen=readPageSource('frontend/src/pages/AdminAppointments.tsx');
+ const dashboard=readPageSource('frontend/src/pages/StaffDashboard.tsx');
  assert.ok(backend.includes('LEFT JOIN payments pay ON pay.appointment_id=a.id'));
  assert.ok(backend.includes('pay.status AS payment_status'));
  assert.ok(backend.includes("if(req.user!.role==='staff')"));
@@ -52,7 +53,7 @@ test('Staff only views assigned payment status; Admin handles all confirmations 
  assert.ok(payment.includes("demo_confirmation:demoBankConfirmation"));
 });
 test('customer payment detail no longer uses a dark overlay or body scroll lock',()=>{
- const page=read('frontend/src/pages/CustomerPayments.tsx');
+ const page=readPageSource('frontend/src/pages/CustomerPayments.tsx');
  const style=read('frontend/src/payment-admin-polish.css');
  assert.ok(page.includes('pc-wallet-inline-detail'));
  assert.ok(page.includes('detailRef.current?.scrollIntoView'));

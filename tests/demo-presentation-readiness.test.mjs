@@ -1,3 +1,4 @@
+import {readPageSource} from './helpers/read-page-source.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -16,7 +17,7 @@ test('Account list is sorted consistently: Admin, Staff, Customer, then natural 
 
 test('Admin appointment list exposes payment status, filtering and readable navigation',()=>{
  const backend=read('backend/src/routes/appointments.ts');
- const page=read('frontend/src/pages/AdminAppointments.tsx');
+ const page=readPageSource('frontend/src/pages/AdminAppointments.tsx');
  const layout=read('frontend/src/components/Layout.tsx');
  const css=read('frontend/src/workflow-integrity.css');
  assert.ok(backend.includes("req.user!.role==='admin' && req.query.payment_status"));
@@ -29,7 +30,7 @@ test('Admin appointment list exposes payment status, filtering and readable navi
  assert.ok(backend.includes('${appointmentSelect}${where} ${orderBy} LIMIT ? OFFSET ?'));
  assert.ok(page.includes('sort=${sort}'));
  assert.ok(page.includes('value={sort}'));
- assert.ok(read('frontend/src/pages/MyAppointments.tsx').includes('sort=${sort}'));
+ assert.ok(readPageSource('frontend/src/pages/MyAppointments.tsx').includes('sort=${sort}'));
  assert.ok(page.includes('Quản lý lịch hẹn và thanh toán'));
   // Hide the secondary payment filter; payment state remains on each appointment.
   assert.ok(!page.includes('pc-pay-filter-bar'));

@@ -1,3 +1,4 @@
+import {readPageSource} from './helpers/read-page-source.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -27,8 +28,8 @@ test('brand, navigation, dashboard and service visual components remain intact',
  for(const name of ['PawcareMark','CompanionCover','StaffCareDesk','AdminLedger','NotebookStory','PetPortrait','ServiceArtwork'])
   assert.ok(art.includes('function '+name),name);
  assert.ok(read('frontend/src/components/Layout.tsx').includes('<NotebookStory'));
- assert.ok(read('frontend/src/pages/Overview.tsx').includes('<CompanionCover'));
- assert.ok(read('frontend/src/pages/StaffDashboard.tsx').includes('<StaffDashboardHeader/>'));
+ assert.ok(readPageSource('frontend/src/pages/Overview.tsx').includes('<CompanionCover'));
+ assert.ok(readPageSource('frontend/src/pages/StaffDashboard.tsx').includes('<StaffDashboardHeader/>'));
  assert.ok(read('frontend/src/components/dashboard/StaffDashboardHeader.tsx').includes('<StaffCareDesk'));
  assert.ok(read('frontend/src/pages/AdminDashboard.tsx').includes('<AdminDashboardHeader/>'));
  assert.ok(read('frontend/src/components/dashboard/AdminDashboardHeader.tsx').includes('<AdminLedger'));

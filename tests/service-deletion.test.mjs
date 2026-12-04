@@ -1,9 +1,10 @@
+import {readPageSource} from './helpers/read-page-source.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 
 const api = readFileSync(new URL('../backend/src/routes/catalog.ts', import.meta.url), 'utf8');
-const ui = readFileSync(new URL('../frontend/src/pages/Catalog.tsx', import.meta.url), 'utf8');
+const ui = readPageSource('frontend/src/pages/Catalog.tsx');
 
 test('service deletion supports non-destructive stop and separate permanent delete', () => {
  assert.match(api, /router\.delete\('\/services\/:id'/);
