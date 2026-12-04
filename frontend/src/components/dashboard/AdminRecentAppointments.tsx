@@ -1,3 +1,9 @@
+/**
+ * NOTE SỬA - ADMIN | LỊCH HẸN GẦN ĐÂY
+ * - Sửa tiêu đề và câu mô tả trong phần đầu section; nội dung từng hàng nằm trong recent.map. Muốn đổi thứ tự tên khách/thú cưng/dịch vụ, chuyển nguyên phần tử hiển thị trong mỗi hàng.
+ * - CSS: nb-admin-recent, nb-admin-appointment trong notebook.css. Dữ liệu recent được truyền từ AdminDashboard.tsx.
+ * Xem docs/CODE_MAP.md để tìm trang cha.
+ */
 import {Link} from 'react-router-dom';
 import {ArrowUpRight} from 'lucide-react';
 import {dateTime,type Stats} from '../../lib/api';

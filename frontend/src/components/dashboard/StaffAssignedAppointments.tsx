@@ -1,3 +1,9 @@
+/**
+ * NOTE SỬA - STAFF | DANH SÁCH LỊCH ADMIN GIAO
+ * - Sửa h2, p, chữ nút Link ở đầu/cuối section. Từng công việc nằm trong shown.map; đổi vị trí giờ, tên, trạng thái bằng cách di chuyển phần tử trong article.
+ * - CSS: nb-staff-inbox, nb-staff-task, nb-task-details và pc-staff-pay-tag. Thay số lịch ở shown trong StaffDashboard.tsx; giữ đường dẫn có appointment id.
+ * Xem docs/CODE_MAP.md để tìm trang cha.
+ */
 import {Link} from 'react-router-dom';
 import type {Appointment} from '../../lib/api';
 import {ArrowRight,ArrowUpRight,CalendarCheck2,ChevronRight} from 'lucide-react';

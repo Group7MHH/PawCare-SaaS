@@ -1,3 +1,8 @@
+/**
+ * NOTE SỬA - STAFF | GHI CHÚ CUỐI TRANG
+ * - Sửa strong, p, chữ Link; giữ đường dẫn nếu chỉ đổi chữ. CSS: nb-staff-bottom-note trong notebook.css. Di chuyển toàn khối ở StaffDashboard.tsx.
+ * Xem docs/CODE_MAP.md để tìm trang cha.
+ */
 import {Link} from 'react-router-dom';
 import {ArrowUpRight,HandHeart} from 'lucide-react';
 

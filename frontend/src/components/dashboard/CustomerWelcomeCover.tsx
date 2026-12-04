@@ -1,3 +1,9 @@
+/**
+ * NOTE SỬA - CUSTOMER | BANNER TRANG CHỦ
+ * - Sửa h2, em, p, chữ hai Link. Muốn đổi thứ tự hai nút, chuyển nguyên Link; to dẫn đến chức năng tương ứng.
+ * - CSS: nb-customer-cover, nb-cover-copy, nb-cover-buttons, nb-cover-art trong notebook.css và customer-dashboard.css. Đổi vị trí toàn banner ở Overview.tsx.
+ * Xem docs/CODE_MAP.md để tìm trang cha.
+ */
 import {Link} from 'react-router-dom';
 import {ArrowRight,ArrowUpRight,CalendarPlus,Scissors} from 'lucide-react';
 import {CompanionCover,PawcareMark} from '../BrandArtwork';

@@ -1,3 +1,9 @@
+/**
+ * NOTE SỬA - STAFF | TIÊU ĐỀ TỔNG QUAN
+ * - Sửa dòng chữ nhỏ trong span, tiêu đề h1 (em là chữ nhấn), mô tả p và nút Link. br là xuống dòng; bỏ hoặc chuyển br nếu cần.
+ * - CSS: nb-staff-header, nb-staff-header h1 em, nb-staff-header-art trong notebook.css. Chuyển toàn khối tại pages/StaffDashboard.tsx.
+ * Xem docs/CODE_MAP.md để tìm trang cha.
+ */
 import {Link} from 'react-router-dom';
 import {ArrowUpRight} from 'lucide-react';
 import {StaffCareDesk,PawcareMark} from '../BrandArtwork';

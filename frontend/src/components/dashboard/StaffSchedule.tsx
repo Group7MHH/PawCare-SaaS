@@ -1,3 +1,9 @@
+/**
+ * NOTE SỬA - STAFF | LỊCH LÀM VIỆC
+ * - Tìm h2 để đổi tiêu đề hôm nay/sắp tới; schedule.map hiển thị từng lịch, timeLabel/dayLabel định dạng giờ/ngày.
+ * - CSS: nb-staff-schedule, nb-staff-timeline, nb-schedule-slot trong notebook.css. Muốn đổi cột trái/phải, sửa bố cục trang StaffDashboard.tsx.
+ * Xem docs/CODE_MAP.md để tìm trang cha.
+ */
 import {Link} from 'react-router-dom';
 import type {Appointment} from '../../lib/api';
 import {ArrowUpRight,CalendarCheck2,Clock3} from 'lucide-react';
