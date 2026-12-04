@@ -16,7 +16,9 @@ test('Appointment detail uses focused tabs and summary without changing actions'
  assert.ok(css.includes('@media(max-width:540px)'));
 });
 test('Customer dashboard removes three requested preview modules',()=>{
- const page=read('frontend/src/pages/Overview.tsx');
+ const overview=read('frontend/src/pages/Overview.tsx');
+ assert.ok(overview.includes('<CustomerDashboardHeader firstName={firstName}/>'));
+ const page=[overview,read('frontend/src/components/dashboard/CustomerDashboardHeader.tsx')].join('\n');
  assert.ok(!page.includes('className="nb-index-strip nb-enter"'));
  assert.ok(!page.includes('Xem hành trình'));
  for(const removed of ['nb-customer-layout','nb-pet-album','nb-appointment-section','nb-customer-bottom','nb-journey','nb-timeline'])assert.ok(!page.includes(removed),removed);
