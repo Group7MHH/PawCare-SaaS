@@ -1,3 +1,9 @@
+/**
+ * NOTE SỬA - ĐẶT LỊCH | XÁC NHẬN VÀ PHƯƠNG THỨC THANH TOÁN
+ * - Sửa nhãn trong confirm-list, ghi chú ở textarea, hai lựa chọn thanh toán trong pc-checkout-methods. Thay thứ tự các dòng bằng chuyển div chứa span/strong.
+ * - Giữ giá trị paymentMethod và điều kiện bankEnabled. Muốn đưa Panel thanh toán lên trước phần kiểm tra, chuyển nguyên Panel; CSS của các khối tìm theo className.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {Banknote,Landmark,ShieldCheck} from 'lucide-react';
 import {money,type Pet,type Service} from '../../lib/api';
 import {Panel,Field} from '../UI';

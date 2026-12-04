@@ -1,3 +1,10 @@
+/**
+ * NOTE SỬA - ADMIN | CẤU HÌNH NGÂN HÀNG
+ * - Tiêu đề: BankSettingsHeader; xem trước: BankAccountPreview (components/payments). Form nhập nằm trong pc-bank-edit, từng label tương ứng một trường. Sửa chữ label, placeholder, gợi ý và nút lưu ở pc-bank-actions.
+ * - Muốn đổi thứ tự trường: chuyển nguyên label cùng input. Muốn xem trước bên trái: chuyển aside pc-bank-aside trước section pc-bank-edit trong pc-bank-layout; kiểm tra grid CSS payment-admin-polish.css.
+ * - Giữ yêu cầu mật khẩu Admin, update/submit/save và thông tin thật; không đổi số tài khoản trực tiếp trong code.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {BankAccountPreview} from '../components/payments/BankAccountPreview';
 import {BankSettingsHeader} from '../components/payments/BankSettingsHeader';
 import {useEffect,useState,type FormEvent} from 'react';

@@ -1,3 +1,9 @@
+/**
+ * NOTE SỬA - CUSTOMER | MENU TRUY CẬP NHANH
+ * - Mảng shortcuts: title là tên thẻ, description là mô tả, icon là biểu tượng, to là đường dẫn. Đổi vị trí bằng chuyển cả object; giữ dấu phẩy.
+ * - CSS: pc-home-shortcuts-grid, pc-home-shortcut trong customer-dashboard.css. Đổi số cột bằng grid-template-columns; di chuyển toàn khối ở Overview.tsx.
+ * Xem docs/CODE_MAP.md để tìm trang cha.
+ */
 import {Link} from 'react-router-dom';
 import {ArrowUpRight,CalendarDays,CreditCard,PawPrint} from 'lucide-react';
 

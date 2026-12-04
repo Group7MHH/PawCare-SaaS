@@ -1,3 +1,9 @@
+/**
+ * NOTE SỬA - CUSTOMER | LỜI CHÀO
+ * - Sửa dòng chữ nhỏ, h1 và p; firstName là tên từ tài khoản, greeting() tạo lời chào theo giờ ở lib/greeting.ts.
+ * - CSS: nb-intro, nb-hello-mark trong notebook.css. Không đổi tên người dùng bằng chuỗi cứng.
+ * Xem docs/CODE_MAP.md để tìm trang cha.
+ */
 import {greeting} from '../../lib/greeting';
 
 // Customer overview: edit the greeting and welcome message here.

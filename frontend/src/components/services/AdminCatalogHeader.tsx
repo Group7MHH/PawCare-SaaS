@@ -1,3 +1,8 @@
+/**
+ * NOTE SỬA - ADMIN | TIÊU ĐỀ DỊCH VỤ & NHÂN VIÊN
+ * - Sửa eyebrow/title/description; nút được truyền qua action tại pages/Catalog.tsx.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import type {ReactNode} from 'react';
 import {PageTitle} from '../UI';
 

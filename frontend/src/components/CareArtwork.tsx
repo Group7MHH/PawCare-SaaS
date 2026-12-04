@@ -1,3 +1,8 @@
+/**
+ * NOTE SỬA - DÙNG CHUNG | MINH HỌA THEO CHỦ ĐỀ
+ * - Tìm variant để xác định hình theo trang. Đổi loại hình tại nơi gọi CareArtwork hoặc visual ở PageHero, không thay toàn bộ nếu chỉ một trang. SVG ở frontend/public/illustrations.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {Activity,CalendarCheck2,ClipboardCheck,HeartPulse,Stethoscope,ShieldCheck} from 'lucide-react';
 
 type CareVisual='record'|'appointment'|'service'|'care'|'analytics'|'profile';

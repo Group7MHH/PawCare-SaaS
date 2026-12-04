@@ -1,3 +1,9 @@
+/**
+ * NOTE SỬA - DÙNG CHUNG | API ĐĂNG NHẬP VÀ TÀI KHOẢN
+ * - Tìm đăng ký, đăng nhập, phiên hiện tại, đăng xuất, hồ sơ và đổi mật khẩu theo route. Frontend: AuthPage.tsx, Profile.tsx, lib/auth.tsx. Không đổi mật khẩu mặc định hay bỏ mã băm/kiểm tra phiên.
+ * Điểm tìm nhanh trong file (method và path): POST /register | POST /login | POST /logout | GET /me | PATCH /profile | PATCH /password.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {Router} from 'express';
 import {z} from 'zod';
 import bcrypt from 'bcryptjs';

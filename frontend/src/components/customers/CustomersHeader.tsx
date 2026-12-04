@@ -1,3 +1,8 @@
+/**
+ * NOTE SỬA - ADMIN | TIÊU ĐỀ KHÁCH HÀNG
+ * - Sửa eyebrow/title/description tại PageTitle. Bảng và chi tiết khách hàng nằm ở pages/Customers.tsx.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {PageTitle} from '../UI';
 
 export function CustomersHeader(){

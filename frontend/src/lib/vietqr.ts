@@ -1,4 +1,10 @@
 /**
+ * NOTE SỬA - THANH TOÁN | ĐỊNH DẠNG MÃ QR
+ * - Tìm resolveVietQrBin và buildVietQrUrl để xem ánh xạ ngân hàng và tham số QR. Giao diện QR ở PaymentPanel và BankAccountPreview.
+ * - Không thay đổi tài khoản/số tiền bằng CSS hay chuỗi cứng; QR không tự xác nhận giao dịch.
+ * Tra cứu toàn dự án: docs/CODE_MAP.md.
+ */
+/**
  * VietQR Quick Link uses a documented BIN, bank account, amount and payment reference.
  * Generate only for recognized bank identifiers. Unknown names keep the manual
  * transfer instructions rather than showing an unscannable or misleading QR.

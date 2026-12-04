@@ -1,3 +1,9 @@
+/**
+ * NOTE SỬA - ADMIN | THÀNH VIÊN CỬA HÀNG
+ * - Tiêu đề: TeamHeader, action Link ở trang này. Bảng thành viên ở TableWrap; đổi nhãn th và thứ tự td đồng thời. Nút khóa/mở khóa ở dòng của từng Staff.
+ * - Giữ toggle.mutate và điều kiện role; đổi giao diện không đổi quyền. CSS dùng chung styles.css/legacy.css.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {TeamHeader} from '../components/staff/TeamHeader';
 import {Link} from 'react-router-dom';
 import {useQuery,useMutation,useQueryClient} from '@tanstack/react-query';

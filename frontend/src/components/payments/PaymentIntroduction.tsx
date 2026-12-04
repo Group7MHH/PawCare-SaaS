@@ -1,3 +1,9 @@
+/**
+ * NOTE SỬA - CUSTOMER | BANNER THANH TOÁN
+ * - Sửa h2, p, span; phần minh họa ở pc-wallet-ledger. CSS: pc-wallet-intro, pc-wallet-intro-copy, pc-wallet-ledger trong customer-payments.css.
+ * - Đổi vị trí banner: pages/CustomerPayments.tsx. Giữ thông tin minh bạch về thanh toán.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {CheckCircle2,ReceiptText,ShieldCheck} from 'lucide-react';
 
 export function PaymentIntroduction(){

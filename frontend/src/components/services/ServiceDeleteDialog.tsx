@@ -1,3 +1,9 @@
+/**
+ * NOTE SỬA - ADMIN | XÁC NHẬN XÓA DỊCH VỤ
+ * - Sửa chữ title của Modal, các đoạn mô tả và nút; giữ dữ liệu preview và cảnh báo ảnh hưởng. Không bỏ điều kiện ready, xác nhận tên hoặc dữ liệu gửi API.
+ * - CSS modal dùng chung; muốn đổi độ rộng, chỉnh Modal và selector tương ứng, kiểm tra mobile.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {useState} from 'react';
 import {useMutation,useQuery,useQueryClient} from '@tanstack/react-query';
 import {toast} from 'react-hot-toast';

@@ -1,3 +1,9 @@
+/**
+ * NOTE SỬA - CUSTOMER | FORM THÊM/SỬA THÚ CƯNG
+ * - Tìm Modal title, Field label, placeholder và nút cuối form. Để đổi vị trí ngày sinh/cân nặng, chuyển nguyên Field trong form-grid. Thêm cột CSS bằng grid-template-columns, không thay kiểu dữ liệu.
+ * - CSS: pc-pet-editor, pc-pet-editor-form trong modal-polish.css. PetForm/initial quản lý trường nhập; giữ kiểm tra ngày sinh, save mutation và tên field gửi API.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {useState,type FormEvent} from 'react';
 import {useMutation,useQueryClient} from '@tanstack/react-query';
 import {toast} from 'react-hot-toast';

@@ -1,3 +1,9 @@
+/**
+ * NOTE SỬA - DÙNG CHUNG | MINH HỌA PAWCARE
+ * - Các component PawcareMark, CompanionCover, StaffCareDesk, AdminLedger, NotebookStory, PetPortrait, ServiceArtwork cung cấp hình cho UI; tìm tên nơi gọi để thay riêng một màn hình.
+ * - Đổi hình SVG trong frontend/public/illustrations hoặc prop kích thước tại nơi gọi. Giữ viewBox, tỷ lệ và accessibility; CSS ở notebook.css/service-art-repair.css.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 /** PawCare Care Journal artwork: medical, grooming and administration motifs only.
  * No animal portrait or stock pet artwork is rendered by this component.
  * The role-specific pieces are lightweight local SVG with consistent ink strokes.

@@ -1,3 +1,10 @@
+/**
+ * NOTE SỬA - CUSTOMER | DANH SÁCH THANH TOÁN
+ * - Tiêu đề/banner/thống kê: CustomerPaymentsHeader, PaymentIntroduction, PaymentStatistics trong components/payments. Chuyển nguyên component để đổi thứ tự trên/dưới.
+ * - Tìm pc-wallet-section, filters, ô tìm kiếm, danh sách giao dịch và phân trang; sửa label hiển thị, giữ key lọc. Chi tiết nằm ở pc-wallet-inline-detail, thông tin giao dịch dùng PaymentPanel.
+ * - CSS: customer-payments.css. Muốn chuyển chi tiết lên trên danh sách, chuyển cả section có điều kiện active cùng detailRef; kiểm tra lại cuộn đến chi tiết. Không thay dữ liệu hoặc tự xác nhận thanh toán.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {PaymentStatistics} from '../components/payments/PaymentStatistics';
 import {PaymentIntroduction} from '../components/payments/PaymentIntroduction';
 import {CustomerPaymentsHeader} from '../components/payments/CustomerPaymentsHeader';

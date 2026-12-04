@@ -1,3 +1,10 @@
+/**
+ * NOTE SỬA - CUSTOMER/ADMIN/STAFF | API ĐẶT VÀ QUẢN LÝ LỊCH
+ * - Tìm route kiểm tra khung giờ, tạo lịch, đọc danh sách/chi tiết, cập nhật và hủy. Giá/thời lượng lấy danh mục và lưu snapshot; không nhận giá tùy ý từ UI.
+ * - Nếu thầy hỏi đổi giờ làm việc hoặc giới hạn thời lượng, kiểm tra cả file này, backend/src/lib/scheduling.ts, Booking.tsx và các component liên quan. Không bỏ kiểm tra quyền, trùng lịch, trạng thái hoặc giao dịch.
+ * Điểm tìm nhanh trong file (method và path): GET / | GET /availability | GET /:id | POST / | PATCH /:id | DELETE /:id.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {Router} from 'express';
 import {z} from 'zod';
 import {pool,rows,exec,transaction,lockStaff,type DB} from '../lib/db.js';

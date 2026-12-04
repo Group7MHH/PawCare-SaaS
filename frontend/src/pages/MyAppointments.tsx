@@ -1,3 +1,10 @@
+/**
+ * NOTE SỬA - CUSTOMER | LỊCH HẸN CỦA TÔI
+ * - Tiêu đề: components/appointments/CustomerAppointmentsHeader.tsx; nút đặt lịch mới được truyền bằng action. Các ô số liệu: Metric trong metrics-grid. Đổi thứ tự ô: chuyển nguyên Metric cùng value/foot.
+ * - Tìm Panel danh sách, SearchBox, bộ lọc, select sắp xếp, TableWrap. Đổi vị trí cột: đổi đồng thời th và td tương ứng trong items.map, giữ data-label nếu có.
+ * - Chi tiết lịch: components/appointments/CustomerAppointmentDetails.tsx. CSS: my-appointments.css; giữ logic selectedId, cancel mutation và truy vấn.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {CustomerAppointmentDetails} from '../components/appointments/CustomerAppointmentDetails';
 import {CustomerAppointmentsHeader} from '../components/appointments/CustomerAppointmentsHeader';
 import {useState} from 'react';

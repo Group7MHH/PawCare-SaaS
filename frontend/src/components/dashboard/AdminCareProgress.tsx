@@ -1,3 +1,9 @@
+/**
+ * NOTE SỬA - ADMIN | TIẾN TRÌNH CHĂM SÓC
+ * - Sửa nhãn, phần trăm hiển thị và danh sách trạng thái trong return. percent, confirmed, allStatuses và statuses là props từ trang AdminDashboard.
+ * - Muốn đổi màu vòng hoặc bố cục: tìm className tương ứng trong notebook.css. Không đổi công thức phần trăm chỉ để làm đẹp.
+ * Xem docs/CODE_MAP.md để tìm trang cha.
+ */
 import type {CSSProperties} from 'react';
 import {Activity} from 'lucide-react';
 import type {Stats} from '../../lib/api';

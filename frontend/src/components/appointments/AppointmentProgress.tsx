@@ -1,3 +1,9 @@
+/**
+ * NOTE SỬA - ADMIN/STAFF | TRẠNG THÁI TỪNG LỊCH
+ * - Mảng name và phần detail là nhãn hiển thị; index được tính từ trạng thái và nhân viên được phân công. Chỉnh nhãn ở đây, không thay index khi chỉ đổi chữ.
+ * - CSS: pc-aw-state, pc-aw-state-title, pc-aw-dot trong appointment-workflow.css. Chỉ thay màu/kiểu để không làm sai ý nghĩa trạng thái.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {type Appointment} from '../../lib/api';
 
 function progressIndex(a:Appointment):number{

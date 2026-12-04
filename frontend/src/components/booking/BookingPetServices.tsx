@@ -1,3 +1,9 @@
+/**
+ * NOTE SỬA - ĐẶT LỊCH | CHỌN THÚ CƯNG VÀ DỊCH VỤ
+ * - Sửa title/sub của hai Panel; tên, giống, icon thú cưng ở pets.map. ServiceCards hiển thị dịch vụ; sửa mẫu thẻ ở components/ServiceCards.tsx.
+ * - Muốn đổi vị trí hai Panel: chuyển cả Panel cùng nội dung. CSS: selection-grid, selection-card, pc-booking-service-picker, pc-multi-total. Giá và thời lượng là props, không hardcode.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {Check,Plus} from 'lucide-react';
 import type {Dispatch,SetStateAction} from 'react';
 import {money,type Pet,type Service} from '../../lib/api';

@@ -1,3 +1,9 @@
+/**
+ * NOTE SỬA - DÙNG CHUNG | KHUNG TIÊU ĐỀ TRANG
+ * - eyebrow là dòng nhỏ, title là h1, description là mô tả, action là nút, tone là chủ đề màu, visual là hình minh họa.
+ * - Muốn đổi vị trí hình/nút: chỉnh thứ tự trong header và selector pc-shared-hero, pc-shared-hero-copy, pc-shared-hero-visual trong styles.css/care-polish.css. Đổi ở đây ảnh hưởng nhiều trang; sửa Header riêng nếu chỉ một trang.
+ * Tra cứu toàn dự án: docs/CODE_MAP.md.
+ */
 import type {ReactNode} from 'react';
 import {CareArtwork} from './CareArtwork';
 

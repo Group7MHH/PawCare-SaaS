@@ -1,3 +1,9 @@
+/**
+ * NOTE SỬA - CUSTOMER | 4 Ô THỐNG KÊ THANH TOÁN
+ * - Sửa nhãn nhỏ và mô tả ở từng pc-wallet-stat. Đổi thứ tự bằng chuyển nguyên div; giữ biểu thức summary và định dạng money.
+ * - CSS: pc-wallet-stats, pc-wallet-stat trong customer-payments.css. Dữ liệu lấy từ API, không sửa số trực tiếp.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {CheckCircle2,Clock3,ReceiptText,WalletCards} from 'lucide-react';
 import {money} from '../../lib/api';
 

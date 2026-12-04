@@ -1,3 +1,9 @@
+/**
+ * NOTE SỬA - CUSTOMER | BANNER DỊCH VỤ
+ * - Sửa title/description, tone/visual và chữ hai nút trong PageHero action. Đổi thứ tự nút bằng chuyển nguyên Link hoặc a; href trỏ tới id danh mục, to là route đặt lịch.
+ * - CSS chung: pc-shared-hero; đổi toàn khối ở pages/CustomerServices.tsx.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {Link} from 'react-router-dom';
 import {ArrowRight} from 'lucide-react';
 import {PageHero} from '../PageHero';

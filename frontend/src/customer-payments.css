@@ -1,3 +1,9 @@
+/*
+ * NOTE SỬA - CSS | TRANG THANH TOÁN CUSTOMER
+ * - Tìm .pc-wallet-intro (banner), .pc-wallet-stats/.pc-wallet-stat (ô số liệu), .pc-wallet-section (danh sách), .pc-wallet-inline-detail (chi tiết). Đổi số cột bằng grid-template-columns; đổi khoảng cách bằng gap/padding.
+ * - Muốn đổi thứ tự các khối: sửa JSX trong CustomerPayments.tsx, không dùng CSS để giấu thông tin cần thiết.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 /* PawCare · Customer Payment Journal — editorial, responsive, accessible */
 .pc-customer-payments{--pay-ink:#203a49;--pay-muted:#70817f;--pay-border:#e5ddcf;--pay-copper:#bb8a5c;--pay-ease:cubic-bezier(.22,1,.36,1);width:100%;min-width:0}
 .pc-customer-payments button{font-family:inherit}

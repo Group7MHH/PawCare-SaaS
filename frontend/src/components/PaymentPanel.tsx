@@ -1,3 +1,10 @@
+/**
+ * NOTE SỬA - DÙNG CHUNG | CHI TIẾT VÀ XỬ LÝ THANH TOÁN
+ * - Tìm các nhãn trạng thái, số tiền, thông tin ngân hàng, QR và nút theo vai trò. Sửa chữ/nội dung hướng dẫn; chỉ di chuyển cả khối JSX có điều kiện tương ứng.
+ * - CSS: payment-care.css, payment-admin-polish.css, customer-payments.css; tìm className chính xác. Component dùng trong lịch hẹn lẫn trang thanh toán.
+ * - Giữ các điều kiện quyền, trạng thái và mutation; không đổi số tiền, tài khoản, xác nhận chuyển khoản bằng chuỗi cứng. Backend: routes/payments.ts.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {useState} from 'react';
 import {useMutation,useQuery,useQueryClient} from '@tanstack/react-query';
 import {toast} from 'react-hot-toast';

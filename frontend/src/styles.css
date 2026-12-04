@@ -1,3 +1,9 @@
+/*
+ * NOTE SỬA - CSS NỀN | MÀU, FONT, NÚT, FORM, BẢNG
+ * - Tìm :root để đổi biến màu/font dùng chung; sửa .button, .button-primary cho nút chính; .field cho nhãn và input; .panel/.data-table cho bảng. Thay màu một màn hình nên ưu tiên selector riêng.
+ * - Đổi kích thước: font-size, padding, gap, border-radius; vị trí: display, align-items, justify-content, grid-template-columns. Kiểm tra các stylesheet import sau trong main.tsx.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 /* PawCare design system v1 — "Sổ khám thú cưng".
    Lớp này nạp SAU legacy.css (CSS trang cũ, đã đổi màu theo bảng mới) và ghi đè shell + component dùng chung. */
 @import './legacy.css';

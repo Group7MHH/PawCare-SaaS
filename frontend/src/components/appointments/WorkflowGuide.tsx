@@ -1,3 +1,9 @@
+/**
+ * NOTE SỬA - ADMIN/STAFF | HƯỚNG DẪN QUY TRÌNH
+ * - Sửa tiêu đề, mô tả và mảng labels để đổi chữ minh họa 5 bước. CSS: pc-aw-guide, pc-aw-steps trong appointment-workflow.css.
+ * - Không đổi thứ tự quy trình thực tế bằng cách đảo bước minh họa; nghiệp vụ ở backend/routes/assignment.ts và appointments.ts.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {ArrowRight} from 'lucide-react';
 
 /** Pending has two phases: unassigned and assigned but not accepted. */

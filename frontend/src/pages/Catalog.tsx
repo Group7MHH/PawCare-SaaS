@@ -1,3 +1,10 @@
+/**
+ * NOTE SỬA - ADMIN | QUẢN LÝ DỊCH VỤ VÀ NHÂN VIÊN
+ * - Tiêu đề: AdminCatalogHeader; form dịch vụ: ServiceEditor, ServiceDeleteDialog; form Staff: StaffEditor. Nút ở action trong trang này, thay chữ theo tab.
+ * - Tìm metrics-grid, các tab services/staff, SearchBox và TableWrap. Đổi thứ tự cột đồng thời th và td trong bảng đúng tab. Đổi giá/thời lượng thực tế qua giao diện quản lý dịch vụ, không sửa số liệu hiển thị cứng.
+ * - CSS dùng chung: panel, table-scroll, data-table, filter-tabs. Giữ thao tác mutation và điều kiện admin.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {StaffEditor} from '../components/staff/StaffEditor';
 import {ServiceDeleteDialog} from '../components/services/ServiceDeleteDialog';
 import {ServiceEditor} from '../components/services/ServiceEditor';

@@ -1,3 +1,9 @@
+/**
+ * NOTE SỬA - ADMIN | TIÊU ĐỀ CẤU HÌNH NGÂN HÀNG
+ * - embedded chọn tiêu đề khi nhúng trong thông tin cá nhân hoặc tiêu đề trang riêng. Sửa đúng vế điều kiện; CSS pc-profile-bank-title và PageHero.
+ * - Vị trí khối trong profile: pages/Profile.tsx.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {PageTitle} from '../UI';
 
 export function BankSettingsHeader({embedded}:{embedded:boolean}){

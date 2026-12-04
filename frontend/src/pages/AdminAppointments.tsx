@@ -1,3 +1,11 @@
+/**
+ * NOTE SỬA - ADMIN/STAFF | DANH SÁCH VÀ XỬ LÝ LỊCH HẸN
+ * - Sửa tiêu đề theo vai trò: components/appointments/AdminStaffAppointmentsHeader.tsx. WorkflowGuide là 5 bước; AppointmentProgress là trạng thái từng hàng; AppointmentDetailSummary là thông tin đầu modal.
+ * - Sửa bộ lọc: tìm pc-aw-controls, filter-tabs và states. Tìm kiếm: SearchBox placeholder; sắp xếp: select trong pc-aw-tools. Muốn thêm/bớt cột: chỉnh colgroup, th và td tương ứng (cùng thứ tự), sửa data-label cho mobile, CSS appointment-workflow.css và workflow-integrity.css.
+ * - Đổi chữ và thứ tự tab: tìm pc-appt-detail-tabs; chuyển button cùng onClick. Nội dung từng tab: pc-appt-manage-pane, pc-appt-pet-pane, pc-appt-payment-pane. Đổi kích thước modal: pc-appt-dialog.
+ * - Đổi vị trí bộ lọc/bảng: chuyển nguyên khối trong Panel danh sách. Chỉ chỉnh hiển thị; giữ useQuery, save, decision, reschedule và kiểm tra quyền. Backend: routes/appointments.ts, assignment.ts.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {AppointmentDetailSummary} from '../components/appointments/AppointmentDetailSummary';
 import {WorkflowGuide} from '../components/appointments/WorkflowGuide';
 import {AppointmentProgress} from '../components/appointments/AppointmentProgress';

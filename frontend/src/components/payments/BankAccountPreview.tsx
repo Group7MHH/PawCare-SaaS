@@ -1,3 +1,9 @@
+/**
+ * NOTE SỬA - ADMIN | XEM TRƯỚC THÔNG TIN NGÂN HÀNG
+ * - Sửa các nhãn trong pc-bank-preview; form.name/account/owner phản ánh dữ liệu nhập. CSS: pc-bank-preview trong payment-admin-polish.css.
+ * - Không hardcode số tài khoản hoặc QR. Đổi vị trí khung xem trước ở pages/AdminBankSettings.tsx.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {Banknote,CheckCircle2} from 'lucide-react';
 import {resolveVietQrBin} from '../../lib/vietqr';
 

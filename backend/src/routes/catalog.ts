@@ -1,3 +1,10 @@
+/**
+ * NOTE SỬA - ADMIN/CUSTOMER | API DANH MỤC DỊCH VỤ VÀ STAFF
+ * - Tìm route danh sách, thêm/sửa/ngừng cung cấp dịch vụ, xem tác động trước khi xóa và xóa vĩnh viễn. Dữ liệu UI: ServiceEditor, ServiceDeleteDialog, ServiceCards, Catalog.tsx.
+ * - Quy tắc giá/thời lượng và bảo toàn dữ liệu phải đồng bộ backend/frontend; không chạy thao tác xóa để demo nếu chưa kiểm tra tác động.
+ * Điểm tìm nhanh trong file (method và path): GET /services | POST /services | PATCH /services/:id | DELETE /services/:id | GET /services/:id/delete-preview | POST /services/:id/permanent-delete | GET /staff | PATCH /staff/:id | DELETE /staff/:id.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {Router} from 'express';
 import {z} from 'zod';
 import {rows,exec,transaction} from '../lib/db.js';

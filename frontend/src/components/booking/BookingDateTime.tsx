@@ -1,3 +1,9 @@
+/**
+ * NOTE SỬA - ĐẶT LỊCH | NGÀY VÀ GIỜ
+ * - Sửa title/sub và label ở hai Panel. availableDates.map tạo nút ngày; timeSlots.map tạo nút giờ. Đổi hình thức trong date-choices, date-choice, times-grid, time-choice.
+ * - Đổi số cột giờ bằng grid-template-columns. Các nút disabled khi không khả dụng; giữ logic này. Quy tắc ngày/giờ nằm ở Booking.tsx và backend.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {Clock3} from 'lucide-react';
 import {Panel,Field} from '../UI';
 

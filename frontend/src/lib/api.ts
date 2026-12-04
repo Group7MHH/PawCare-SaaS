@@ -1,3 +1,9 @@
+/**
+ * NOTE SỬA - DÙNG CHUNG | API, KIỂU DỮ LIỆU, ĐỊNH DẠNG
+ * - Đổi cách hiển thị tiền: money; ngày giờ: dateTime/dateOnly; tên loài: speciesName; tên và màu trạng thái: statusName/statusClass. Không đổi giá trị trạng thái từ server chỉ để đổi nhãn.
+ * - api gọi /api và gửi cookie phiên; json tạo request. Thêm field hiển thị phải kiểm tra kiểu tương ứng và dữ liệu backend. Không đặt mật khẩu hay khóa API vào file frontend.
+ * Tra cứu toàn dự án: docs/CODE_MAP.md.
+ */
 export type Role='customer'|'staff'|'admin';
 export type User={id:number;full_name:string;email:string;role:Role;phone?:string|null;address?:string|null;organization_id:number|null;organization_name:string|null};
 export type Pet={id:number;owner_id:number;owner_name?:string;name:string;species:'dog'|'cat'|'other';breed:string|null;gender:string;birthday:string|null;weight_kg:number|null;color:string|null;notes:string|null;record_count?:number};

@@ -1,3 +1,9 @@
+/**
+ * NOTE SỬA - ADMIN | LỊCH ĐÃ HOÀN THÀNH
+ * - Sửa tiêu đề section, các thông tin mỗi lịch trong recentCompleted.map. Muốn đổi thứ tự các trường trong thẻ, chuyển cả phần tử hiển thị.
+ * - CSS: nb-admin-completed, nb-completed-grid trong notebook.css. Thứ tự toàn khối: pages/AdminDashboard.tsx.
+ * Xem docs/CODE_MAP.md để tìm trang cha.
+ */
 import {CheckCircle2,TrendingUp} from 'lucide-react';
 import {money,dateTime,type Stats} from '../../lib/api';
 import {Empty} from '../UI';

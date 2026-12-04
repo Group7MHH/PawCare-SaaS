@@ -1,3 +1,9 @@
+/**
+ * NOTE SỬA - ADMIN | BIỂU ĐỒ DOANH THU
+ * - Tìm series, month, revenue, collected để xem dữ liệu biểu đồ; nhãn và cột nằm trong return. Không thay số liệu thật bằng số cố định.
+ * - Đổi màu cột, chiều cao, khoảng cách: tìm nb-revenue-graph, nb-chart-bars trong notebook.css. Đổi vị trí biểu đồ trong AdminRevenue.tsx.
+ * Xem docs/CODE_MAP.md để tìm trang cha.
+ */
 import {money,type Stats} from '../../lib/api';
 
 export function RevenueGraph({series,field='revenue'}:{series:Stats['series'];field?:'revenue'|'collected'}){

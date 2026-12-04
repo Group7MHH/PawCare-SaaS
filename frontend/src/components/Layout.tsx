@@ -1,3 +1,10 @@
+/**
+ * NOTE SỬA - DÙNG CHUNG | MENU, THANH TRÊN, FOOTER
+ * - Tên menu: title trong customerLinks, adminLinks, staffLinks, adminOnlyLinks. Đổi thứ tự: cắt một object hoàn chỉnh và dán vị trí khác trong đúng mảng; giữ dấu phẩy. Icon: đổi icon và import lucide-react tương ứng.
+ * - Đổi logo/tên thương hiệu: nb-brand-words. Đổi tên vai trò: roleName, roleLabel. Đổi ngày trên thanh trên: tb-date. Footer: nb-footer.
+ * - Đổi chiều rộng/vị trí sidebar: notebook.css và styles.css (nb-sidebar, sb, main-area); không đổi vai trò của các menu hoặc bỏ kiểm tra quyền. Đường dẫn to phải khớp route trong main.tsx.
+ * Tra cứu toàn dự án: docs/CODE_MAP.md.
+ */
 import {NavLink,Outlet,useLocation} from 'react-router-dom';
 import {LayoutDashboard,PawPrint,CalendarPlus,CalendarDays,Users,Scissors,UserRound,LogOut,ChevronRight,UserCog,ShieldCheck,BookHeart,ArrowUpRight,CreditCard,type LucideIcon} from 'lucide-react';
 import {useEffect,useState} from 'react';
@@ -6,9 +13,13 @@ import {toast} from 'react-hot-toast';
 import {PawcareMark,NotebookStory} from './BrandArtwork';
 
 type NavItem={to:string;title:string;icon:LucideIcon};
+// NOTE SỬA [01] Menu Customer: đổi title hoặc thứ tự object.
 const customerLinks:NavItem[]=[{to:'/overview',title:'Tổng quan',icon:LayoutDashboard},{to:'/pets',title:'Thú cưng của tôi',icon:PawPrint},{to:'/services',title:'Dịch vụ',icon:Scissors},{to:'/book',title:'Đặt lịch chăm sóc',icon:CalendarPlus},{to:'/my-appointments',title:'Lịch hẹn của tôi',icon:CalendarDays},{to:'/payments',title:'Thanh toán',icon:CreditCard}];
+// NOTE SỬA [02] Menu Admin.
 const adminLinks:NavItem[]=[{to:'/admin/dashboard',title:'Tổng quan',icon:LayoutDashboard},{to:'/admin/appointments',title:'Lịch & thanh toán',icon:CalendarDays},{to:'/admin/customers',title:'Khách hàng & thú cưng',icon:Users},{to:'/admin/catalog',title:'Dịch vụ & nhân viên',icon:Scissors}];
+// NOTE SỬA [03] Menu Staff.
 const staffLinks:NavItem[]=[{to:'/staff/dashboard',title:'Công việc của tôi',icon:LayoutDashboard},{to:'/staff/appointments',title:'Lịch được giao',icon:CalendarDays}];
+// NOTE SỬA [04] Menu quản trị bổ sung, chỉ Admin.
 const adminOnlyLinks:NavItem[]=[{to:'/admin/team',title:'Thành viên cửa hàng',icon:UserCog},{to:'/admin/accounts',title:'Quản lý tài khoản',icon:ShieldCheck}];
 const roleName={admin:'Quản trị viên',staff:'Nhân viên',customer:'Khách hàng'} as const;
 const roleLabel={admin:'Điều hành cửa hàng',staff:'Góc làm việc',customer:'Sổ sức khỏe'} as const;
@@ -35,11 +46,13 @@ export function Layout(){
  return <div className={`app-layout nb-app nb-role-${user.role}`}>
   <a className="nb-skip-link" href="#main-content">Bỏ qua menu, tới nội dung chính</a>
   <aside id="pawcare-notebook-sidebar" className={`sb nb-sidebar ${open?'sidebar-open':''}`} aria-label="Thanh điều hướng PawCare">
+   {/* NOTE SỬA [05] Logo và tên thương hiệu. */}
    <div className="sb-brand nb-brand">
     <div className="sb-mark nb-logo"><PawcareMark size={27}/></div>
     <div className="nb-brand-words"><b>PawCare</b><small>THE PET CARE JOURNAL</small></div>
    </div>
    <div className="nb-book-identity"><BookHeart size={16}/><span>{roleLabel[user.role]}</span><span className="nb-book-identity-mark" aria-hidden="true"><PawcareMark size={20}/></span></div>
+   {/* NOTE SỬA [06] Danh sách menu chính và tài khoản. */}
    <nav className="sb-nav nb-nav" aria-label="Điều hướng chính">
     <div className="sb-label nb-nav-heading">MỤC LỤC <span>01 / 02</span></div>
     {links.map(({to,title,icon:Icon},index)=><NavLink key={to} to={to} className={linkClass} aria-label={title}>
@@ -51,17 +64,20 @@ export function Layout(){
     <NavLink to="/profile" className={linkClass} aria-label="Thông tin cá nhân"><span className="nb-link-icon"><UserRound size={19}/></span><span className="nb-link-text">Thông tin cá nhân</span><span className="nb-link-index" aria-hidden="true"><ChevronRight size={15}/></span></NavLink>
    </nav>
    <div className="nb-sidebar-stamp nb-sidebar-illustration" aria-hidden="true"><NotebookStory/><span>CHĂM SÓC TỪ NHỮNG ĐIỀU NHỎ NHẤT</span></div>
+   {/* NOTE SỬA [07] Tên, vai trò, nút đăng xuất. */}
    <div className="sb-foot nb-foot">
     <button type="button" className="sb-user" title="Đăng xuất" aria-label={`Đăng xuất tài khoản ${user.full_name}`} onClick={()=>{setOpen(false);logout().catch(()=>toast.error('Không thể đăng xuất'));}}><span className="avatar nb-user-avatar">{initial}</span><span className="who"><strong>{user.full_name}</strong><small>{roleName[user.role]}</small></span><span className="out"><LogOut size={17}/></span></button>
    </div>
   </aside>
   {open&&<button type="button" className="sb-scrim mobile-only" onClick={()=>setOpen(false)} aria-label="Đóng menu"/>}
   <div className="main-area nb-main-area">
+   {/* NOTE SỬA [08] Thanh trên: ngày, tên trang, tài khoản. */}
    <header className="tb nb-toolbar">
     <div className="tb-crumb nb-breadcrumb"><button type="button" className="mobile-only nb-mobile-toggle" onClick={()=>setOpen(true)} aria-label="Mở mục lục" aria-expanded={open} aria-controls="pawcare-notebook-sidebar"><BookHeart size={18}/><span>Mục lục</span></button><span className="nb-toolbar-overline">PAWCARE JOURNAL</span><ChevronRight size={14}/><b>{active}</b></div>
     <div className="tb-right nb-toolbar-actions"><span className="tb-date">{new Date().toLocaleDateString('vi-VN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</span><NavLink to="/profile" className="tb-profile" aria-label="Mở hồ sơ tài khoản"><span className="avatar">{initial}</span><span className="n">{user.full_name}</span><ArrowUpRight size={14}/></NavLink></div>
    </header>
    <main id="main-content" className="page-content nb-page-content"><Outlet/></main>
+   {/* NOTE SỬA [09] Chữ chân trang. */}
    <footer className="footer nb-footer"><span>© {new Date().getFullYear()} PawCare <span className="nb-footer-mark" aria-hidden="true"><PawcareMark size={14}/></span> Chăm sóc từ những điều nhỏ nhất</span></footer>
   </div>
  </div>;

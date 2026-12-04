@@ -1,3 +1,9 @@
+/**
+ * NOTE SỬA - CUSTOMER | THẺ HỒ SƠ THÚ CƯNG
+ * - Sửa h3, các nhãn giới tính/cân nặng và footer; dữ liệu p lấy từ hồ sơ. Đổi vị trí ảnh/tên: chuyển phần tử trong card-cover/card-body, giữ Link bao quanh để mở đúng hồ sơ.
+ * - CSS: pc-record-card, pc-record-card-cover, pc-record-card-body trong care-polish.css; đổi số cột bộ sưu tập tại pc-record-collection.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {PetAvatar} from '../PetAvatar';
 import {CareArtwork} from '../CareArtwork';
 import {Link} from 'react-router-dom';

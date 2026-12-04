@@ -1,3 +1,10 @@
+/**
+ * NOTE SỬA - ADMIN | API SỐ LIỆU DASHBOARD VÀ KHÁCH HÀNG
+ * - Tìm route dashboard để xem truy vấn thống kê, series và lịch hoàn thành. Phân biệt doanh thu dịch vụ với tiền đã thu. Tìm route khách hàng để xem danh sách/chi tiết.
+ * - Đổi nhãn/sắp xếp giao diện ở AdminDashboard và Customers; nếu đổi cách tính phải sửa query đúng nghĩa và regression test.
+ * Điểm tìm nhanh trong file (method và path): GET /customers | GET /customers/:id | GET /dashboard.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {Router} from 'express';
 import {rows} from '../lib/db.js';
 import {isoUTC} from '../lib/scheduling.js';

@@ -1,3 +1,10 @@
+/**
+ * NOTE SỬA - STAFF | BỐ CỤC CÔNG VIỆC
+ * - Đổi tiêu đề, ô số liệu, danh sách công việc, lịch hôm nay và ghi chú: mở StaffDashboardHeader, StaffWorkStats, StaffAssignedAppointments, StaffSchedule, StaffWorkNote trong components/dashboard.
+ * - Muốn đưa lịch hôm nay sang trái: đổi thứ tự hai component bên trong nb-staff-workspace; nếu cần đổi độ rộng, tìm selector nb-staff-workspace trong notebook.css.
+ * - Đổi số lịch xem nhanh: tìm slice(0,5) của shown và slice(0,4) của schedule. Không đổi bộ lọc hay quyền nhân viên chỉ để sửa giao diện.
+ * Tra cứu toàn dự án: docs/CODE_MAP.md.
+ */
 import {useQuery} from '@tanstack/react-query';
 import {api,type Appointment} from '../lib/api';
 import {Loading,ErrorNotice} from '../components/UI';
@@ -37,12 +44,16 @@ export function StaffDashboard(){
   return priority(a)-priority(b)||a.starts_at.localeCompare(b.starts_at);
  }).slice(0,5);
  return <div className="nb-dashboard nb-staff-dashboard">
+  {/* NOTE SỬA [01] Tiêu đề Staff. */}
   <StaffDashboardHeader/>
+  {/* NOTE SỬA [02] Các ô thống kê: đổi thứ tự bên trong StaffWorkStats. */}
   <StaffWorkStats pendingCount={pending.length} inProgress={inProgress} upcomingCount={upcoming.length}/>
+  {/* NOTE SỬA [03] Hai cột công việc: chuyển nguyên component, giữ props. */}
   <div className="nb-staff-workspace">
    <StaffAssignedAppointments shown={shown}/>
    <StaffSchedule today={today} schedule={schedule}/>
   </div>
+  {/* NOTE SỬA [04] Ghi chú cuối trang. */}
   <StaffWorkNote/>
  </div>;
 }
