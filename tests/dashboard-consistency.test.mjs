@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 test('Admin dashboard exposes completed counts and refreshed activity',()=>{
  const api=read('backend/src/routes/management.ts');
- const page=read('frontend/src/pages/AdminDashboard.tsx');
+ const page=[read('frontend/src/pages/AdminDashboard.tsx'),read('frontend/src/components/dashboard/AdminDashboardHeader.tsx'),read('frontend/src/components/dashboard/AdminRevenue.tsx'),read('frontend/src/components/dashboard/RevenueGraph.tsx'),read('frontend/src/components/dashboard/AdminRecentAppointments.tsx'),read('frontend/src/components/dashboard/AdminCareProgress.tsx'),read('frontend/src/components/dashboard/AdminCompletedAppointments.tsx')].join('\n');
  assert.match(api,/COUNT\(\*\) FILTER \(WHERE status='completed'\)/);
  assert.match(api,/recent_completed:recentCompleted/);
  assert.match(api,/ORDER BY a.updated_at DESC,a.id DESC LIMIT 7/);

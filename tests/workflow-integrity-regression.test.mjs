@@ -38,7 +38,7 @@ test('bank confirmation demo keeps actor and audit without requiring reference o
 });
 test('dashboard distinguishes cash collected from completed services; next booking is queried globally',()=>{
  const backend=read('backend/src/routes/management.ts');
- const admin=read('frontend/src/pages/AdminDashboard.tsx');
+ const admin=[read('frontend/src/pages/AdminDashboard.tsx'),read('frontend/src/components/dashboard/AdminDashboardHeader.tsx'),read('frontend/src/components/dashboard/AdminRevenue.tsx'),read('frontend/src/components/dashboard/RevenueGraph.tsx'),read('frontend/src/components/dashboard/AdminRecentAppointments.tsx'),read('frontend/src/components/dashboard/AdminCareProgress.tsx'),read('frontend/src/components/dashboard/AdminCompletedAppointments.tsx')].join('\n');
  const overview=read('frontend/src/pages/Overview.tsx');
  assert.ok(backend.includes("SUM(p.amount) FILTER(WHERE p.status='paid')"));
  assert.ok(backend.includes('collected:finance.collected'));

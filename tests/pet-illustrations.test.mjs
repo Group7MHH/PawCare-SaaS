@@ -28,6 +28,8 @@ test('brand, navigation, dashboard and service visual components remain intact',
   assert.ok(art.includes('function '+name),name);
  assert.ok(read('frontend/src/components/Layout.tsx').includes('<NotebookStory'));
  assert.ok(read('frontend/src/pages/Overview.tsx').includes('<CompanionCover'));
- assert.ok(read('frontend/src/pages/StaffDashboard.tsx').includes('<StaffCareDesk'));
- assert.ok(read('frontend/src/pages/AdminDashboard.tsx').includes('<AdminLedger'));
+ assert.ok(read('frontend/src/pages/StaffDashboard.tsx').includes('<StaffDashboardHeader/>'));
+ assert.ok(read('frontend/src/components/dashboard/StaffDashboardHeader.tsx').includes('<StaffCareDesk'));
+ assert.ok(read('frontend/src/pages/AdminDashboard.tsx').includes('<AdminDashboardHeader/>'));
+ assert.ok(read('frontend/src/components/dashboard/AdminDashboardHeader.tsx').includes('<AdminLedger'));
 });
