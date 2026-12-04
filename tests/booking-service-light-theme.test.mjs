@@ -1,9 +1,10 @@
+import {readPageSource} from './helpers/read-page-source.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const read=(p)=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const styles=read('frontend/src/styles.css');
-const booking=read('frontend/src/pages/Booking.tsx');
+const booking=readPageSource('frontend/src/pages/Booking.tsx');
 const cards=read('frontend/src/components/ServiceCards.tsx');
 
 test('booking service selection uses current PawCare design system',()=>{

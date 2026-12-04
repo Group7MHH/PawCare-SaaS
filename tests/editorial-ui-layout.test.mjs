@@ -1,3 +1,4 @@
+import {readPageSource} from './helpers/read-page-source.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -9,7 +10,7 @@ test('all PawCare routes and role boundaries remain available',()=>{
  assert.match(routes,/AdminOnly/);assert.match(routes,/StaffOnly/);
 });
 test('customer overview keeps functional navigation, not repeated data previews',()=>{
- const page=read('frontend/src/pages/Overview.tsx');
+ const page=readPageSource('frontend/src/pages/Overview.tsx');
  assert.match(page,/className="nb-customer-cover/);
  assert.match(page,/className="pc-home-shortcuts/);
  for(const route of ['/pets','/book','/my-appointments','/payments','/services'])assert.ok(page.includes(route),route);
@@ -17,15 +18,15 @@ test('customer overview keeps functional navigation, not repeated data previews'
  assert.doesNotMatch(page,/mũi tiêm cần nhắc lại|ưu đãi thành viên 10%|ngày tiêm giả/);
 });
 test('appointment detail reads actual appointment records',()=>{
- const page=read('frontend/src/pages/MyAppointments.tsx');
- for(const term of ['setSelectedId(a.id)','selected.price_snapshot','selected.starts_at','cancel.mutate(selected.id)'])assert.ok(page.includes(term),term);
+ const page=readPageSource('frontend/src/pages/MyAppointments.tsx');
+ for(const term of ['setSelectedId(a.id)','selected.price_snapshot','selected.starts_at','onCancel(selected.id)','onCancel={id=>cancel.mutate(id)}'])assert.ok(page.includes(term),term);
 });
 test('pet records are filtered rather than generated as mock medical events',()=>{
- const page=read('frontend/src/pages/Pets.tsx');
+ const page=readPageSource('frontend/src/pages/Pets.tsx');
  for(const term of ['filteredRecords=records.filter',"recordTab==='all'||r.record_type===recordTab",'filteredRecords.map','/pets/${id}/records'])assert.ok(page.includes(term),term);
 });
 test('service bundle workflow keeps API payload',()=>{
- const booking=read('frontend/src/pages/Booking.tsx');
+ const booking=readPageSource('frontend/src/pages/Booking.tsx');
  for(const value of ['service_ids:serviceIds','totalPrice=selected.reduce','duration=selected.reduce','appointments/availability'])assert.ok(booking.includes(value));
 });
 test('new journal styling includes responsive layout and reduced-motion handling',()=>{

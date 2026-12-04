@@ -1,4 +1,4 @@
-import {CheckCircle2,Clock3,ReceiptText,WalletCards,X} from 'lucide-react';
+import {CheckCircle2,Clock3,ReceiptText,WalletCards} from 'lucide-react';
 import {money} from '../../lib/api';
 
 type PaymentSummary={

@@ -1,5 +1,4 @@
 import {ArrowRight} from 'lucide-react';
-import {type Staff} from '../../lib/api';
 
 /** Pending has two phases: unassigned and assigned but not accepted. */
 const steps=[

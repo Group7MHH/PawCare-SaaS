@@ -1,4 +1,4 @@
-import {type Appointment,type Staff} from '../../lib/api';
+import {type Appointment} from '../../lib/api';
 
 function progressIndex(a:Appointment):number{
  if(a.status==='cancelled')return -1;

@@ -1,10 +1,11 @@
+import {readPageSource} from './helpers/read-page-source.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 
 test('Admin appointment list presents five real workflow steps',()=>{
- const page=read('frontend/src/pages/AdminAppointments.tsx');
+ const page=readPageSource('frontend/src/pages/AdminAppointments.tsx');
  assert.match(page,/function WorkflowGuide\(/);
  assert.match(page,/function AppointmentProgress\(/);
  assert.match(page,/function progressIndex\(/);
@@ -14,7 +15,7 @@ test('Admin appointment list presents five real workflow steps',()=>{
 });
 
 test('Overdue, cancellation, and payments do not replace workflow phase',()=>{
- const page=read('frontend/src/pages/AdminAppointments.tsx');
+ const page=readPageSource('frontend/src/pages/AdminAppointments.tsx');
  assert.ok(page.includes("a.status==='cancelled')return -1"));
  assert.ok(page.includes('a.is_overdue'));
  assert.ok(page.includes('pc-aw-overdue'));
@@ -24,7 +25,7 @@ test('Overdue, cancellation, and payments do not replace workflow phase',()=>{
 });
 
 test('Original filters, editing and data source are retained',()=>{
- const page=read('frontend/src/pages/AdminAppointments.tsx');
+ const page=readPageSource('frontend/src/pages/AdminAppointments.tsx');
  assert.ok(page.includes('status=${status}'));
  assert.ok(page.includes('sort=${sort}'));
  assert.ok(page.includes("setStatus(s.v);setOverdueOnly(false)"));
@@ -35,7 +36,7 @@ test('Original filters, editing and data source are retained',()=>{
  assert.ok(page.includes('reschedule.mutate()'));
 });
 
-const pageHasDuplicateStepBars=()=>read('frontend/src/pages/AdminAppointments.tsx').includes('pc-aw-track');
+const pageHasDuplicateStepBars=()=>readPageSource('frontend/src/pages/AdminAppointments.tsx').includes('pc-aw-track');
 test('New workflow design is responsive and installed',()=>{
  const css=read('frontend/src/appointment-workflow.css');
  const main=read('frontend/src/main.tsx');

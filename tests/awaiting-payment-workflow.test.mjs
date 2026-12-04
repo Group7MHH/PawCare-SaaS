@@ -1,3 +1,4 @@
+import {readPageSource} from './helpers/read-page-source.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -22,9 +23,9 @@ test('new bank bookings start awaiting payment and cash bookings stay unpaid',()
 });
 test('customer, staff, admin render the waiting label and filters',()=>{
  const panel=read('frontend/src/components/PaymentPanel.tsx');
- const list=read('frontend/src/pages/CustomerPayments.tsx');
- const staff=read('frontend/src/pages/StaffDashboard.tsx');
- const admin=read('frontend/src/pages/AdminAppointments.tsx');
+ const list=readPageSource('frontend/src/pages/CustomerPayments.tsx');
+ const staff=readPageSource('frontend/src/pages/StaffDashboard.tsx');
+ const admin=readPageSource('frontend/src/pages/AdminAppointments.tsx');
  assert.ok(panel.includes("awaiting_payment:'Chờ thanh toán'"));
  assert.ok(panel.includes("p.status==='awaiting_payment'&&bank"));
  assert.ok(list.includes("{key:'awaiting_payment',label:'Chờ thanh toán'}"));
