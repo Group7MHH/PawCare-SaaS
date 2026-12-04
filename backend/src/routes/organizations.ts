@@ -1,3 +1,9 @@
+/**
+ * NOTE SỬA - ADMIN | API THÀNH VIÊN CỬA HÀNG
+ * - Tìm route members để đọc danh sách và cập nhật trạng thái nhân viên. UI ở Team.tsx; giữ kiểm tra quyền Admin và giới hạn cửa hàng.
+ * Điểm tìm nhanh trong file (method và path): GET /organizations/:id/members | PATCH /organizations/:id/members/:userId.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {Router} from 'express';
 import {z} from 'zod';
 import {rows,exec,transaction} from '../lib/db.js';

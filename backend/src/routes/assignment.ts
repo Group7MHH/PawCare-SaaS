@@ -1,3 +1,10 @@
+/**
+ * NOTE SỬA - ADMIN/STAFF | API TIẾP NHẬN VÀ TỪ CHỐI LỊCH
+ * - Tìm route theo hành động accept/decline. Phân công ban đầu do Admin cập nhật lịch tại appointments.ts; Staff chỉ xử lý lịch thuộc quyền của mình. Giao diện AdminAppointments.tsx.
+ * - Đổi chữ nút tại frontend; thay nghiệp vụ cần kiểm tra transaction, trạng thái, quyền và test.
+ * Điểm tìm nhanh trong file (method và path): POST /:id/accept | POST /:id/decline.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {Router} from 'express';
 import {z} from 'zod';
 import {rows,exec,transaction,lockStaff} from '../lib/db.js';

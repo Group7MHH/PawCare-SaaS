@@ -1,3 +1,10 @@
+/**
+ * NOTE SỬA - CUSTOMER/ADMIN/STAFF | API THANH TOÁN
+ * - Tìm route cấu hình ngân hàng, danh sách/chi tiết giao dịch, thông báo chuyển khoản và đối soát. Frontend PaymentPanel, CustomerPayments, AdminBankSettings.
+ * - Tiền và tài khoản ngân hàng phải lấy dữ liệu thật từ server, giữ quyền theo vai trò, xác minh Admin và trạng thái giao dịch; không coi hiển thị QR là xác nhận tiền.
+ * Điểm tìm nhanh trong file (method và path): GET /config | GET /admin-bank | PUT /admin-bank | GET / | GET /:id | PATCH /:id/method | POST /:id/transfer-notice | POST /:id/reconcile.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {Router} from 'express';
 import {z} from 'zod';
 import bcrypt from 'bcryptjs';

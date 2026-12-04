@@ -1,3 +1,9 @@
+/**
+ * NOTE SỬA - CUSTOMER/ADMIN/STAFF | API THÚ CƯNG VÀ HỒ SƠ CHĂM SÓC
+ * - Tìm route danh sách, chi tiết, thêm/sửa/xóa thú cưng và ghi nhận chăm sóc. UI: Pets.tsx, PetEditor, AppointmentPetProfile. Giữ xác thực chủ sở hữu/nhân viên được giao, ngày sinh và quyền sửa/xóa hồ sơ.
+ * Điểm tìm nhanh trong file (method và path): GET / | POST / | GET /:id | PATCH /:id | DELETE /:id | POST /:id/records | DELETE /:id/records/:recordId.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {Router} from 'express';
 import {z} from 'zod';
 import {rows,exec} from '../lib/db.js';

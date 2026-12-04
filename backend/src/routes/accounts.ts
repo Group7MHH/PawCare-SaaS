@@ -1,3 +1,9 @@
+/**
+ * NOTE SỬA - ADMIN | API QUẢN LÝ TÀI KHOẢN
+ * - GET danh sách, xem tác động trước khi xóa, thu hồi quyền và xóa. Tìm router theo method/path tương ứng. Giao diện pages/Accounts.tsx. Giữ xác thực mật khẩu Admin, kiểm tra giao dịch, transaction và audit.
+ * Điểm tìm nhanh trong file (method và path): GET /accounts | GET /accounts/:id/delete-preview | DELETE /accounts/:id | PATCH /accounts/:id/role.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {Router} from 'express';
 import bcrypt from 'bcryptjs';
 import rateLimit from 'express-rate-limit';
