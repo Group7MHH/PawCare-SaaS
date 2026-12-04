@@ -1,3 +1,8 @@
+/**
+ * NOTE SỬA - DÙNG CHUNG | TIÊU ĐỀ THÔNG TIN CÁ NHÂN
+ * - Sửa eyebrow/title/description tại PageTitle. CSS chung PageHero; bố cục các form ở pages/Profile.tsx.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {PageTitle} from '../UI';
 
 export function ProfileHeader(){

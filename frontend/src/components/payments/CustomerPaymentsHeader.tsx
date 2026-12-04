@@ -1,3 +1,8 @@
+/**
+ * NOTE SỬA - CUSTOMER | TIÊU ĐỀ THANH TOÁN
+ * - Sửa eyebrow/title/description; nút đặt lịch mới được truyền qua action từ pages/CustomerPayments.tsx. Kiểu chung: PageHero.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import type {ReactNode} from 'react';
 import {PageTitle} from '../UI';
 

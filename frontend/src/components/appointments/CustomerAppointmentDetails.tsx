@@ -1,3 +1,9 @@
+/**
+ * NOTE SỬA - CUSTOMER | HỘP CHI TIẾT LỊCH HẸN
+ * - Sửa title của Modal, nhãn trong summary-list, ghi chú và kết quả chăm sóc. Chuyển cả div span/strong để đổi thứ tự thông tin. PaymentPanel là khu thanh toán.
+ * - Đổi vị trí hai cột: pc-my-detail-grid trong my-appointments.css; đổi rộng modal: pc-my-appointment-dialog. Giữ điều kiện canCancel và callback onCancel/onClose.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {PetAvatar} from '../PetAvatar';
 import {PaymentPanel} from '../PaymentPanel';
 import {dateTime,money,type Appointment} from '../../lib/api';

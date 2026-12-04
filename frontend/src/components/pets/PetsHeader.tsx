@@ -1,3 +1,8 @@
+/**
+ * NOTE SỬA - CUSTOMER | TIÊU ĐỀ THÚ CƯNG
+ * - Đổi eyebrow/title/description tại PageTitle. Nút thêm thú cưng được truyền qua action từ pages/Pets.tsx; đổi chữ/icon nút ở trang cha.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import type {ReactNode} from 'react';
 import {PageTitle} from '../UI';
 

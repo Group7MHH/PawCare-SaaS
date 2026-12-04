@@ -1,3 +1,9 @@
+/**
+ * NOTE SỬA - DÙNG CHUNG | THẺ THÔNG TIN CÁ NHÂN
+ * - Sửa nhãn vai trò và câu bảo mật; avatar, tên, email lấy từ user. CSS: profile-intro, profile-avatar, profile-safe.
+ * - Muốn chuyển thẻ sang phải: sửa profile-grid trong Profile.tsx/CSS, giữ props user.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 import {ShieldCheck} from 'lucide-react';
 import {Panel} from '../UI';
 import type {User} from '../../lib/api';
