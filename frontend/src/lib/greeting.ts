@@ -1,3 +1,8 @@
+/**
+ * NOTE SỬA - CUSTOMER | LỜI CHÀO THEO GIỜ
+ * - Tìm greeting để đổi lời chào theo thời điểm. Tên người dùng được lấy tại pages/Overview.tsx, hiển thị tại components/dashboard/CustomerDashboardHeader.tsx.
+ * Tra cứu toàn dự án: docs/CODE_MAP.md.
+ */
 const VN_TIME_ZONE='Asia/Ho_Chi_Minh';
 
 /** Use the numeric hour part, not the full localized string (e.g. "07 giờ"). */

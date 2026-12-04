@@ -1,3 +1,9 @@
+/**
+ * NOTE SỬA - DÙNG CHUNG | PHIÊN ĐĂNG NHẬP
+ * - Tìm AuthProvider, useAuth, login/register/logout để hiểu dữ liệu tài khoản và thao tác đăng nhập. Giao diện ở pages/AuthPage.tsx và components/auth.
+ * - Không chỉnh cookie/kiểm tra quyền chỉ để đổi chữ hoặc vị trí; quyền thật được backend kiểm tra.
+ * Tra cứu toàn dự án: docs/CODE_MAP.md.
+ */
 import {createContext,useContext,useEffect,useState,type ReactNode} from 'react';
 import {api,json,type User} from './api';
 import {useQueryClient} from '@tanstack/react-query';
