@@ -1,5 +1,12 @@
+/*
+ * NOTE SỬA - CSS | LỊCH HẸN ADMIN/STAFF
+ * - Tìm .pc-aw-guide (5 bước), .pc-aw-controls (lọc), .pc-aw-col-* (cột), .pc-aw-state (trạng thái), .pc-appt-dialog (modal), .pc-appt-detail-tabs (tab).
+ * - Đổi độ rộng cột trong CSS; đổi thứ tự cột ở AdminAppointments.tsx (colgroup/th/td). Giữ responsive và cuộn ngang hợp lý.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 /* PawCare — restrained appointment workflow for fast scanning. */
 .pc-aw-page{min-width:0}
+/* NOTE SỬA - ADMIN/STAFF: khung quy trình. */
 .pc-aw-guide{margin:14px 0 18px;padding:17px 20px;background:#fffdf9;border:1px solid #e3e7e3;border-radius:12px}
 .pc-aw-guide-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}
 .pc-aw-guide-head h2{margin:0;color:#2b4549;font-size:14px;font-weight:800}
@@ -47,6 +54,7 @@
 @media(max-width:430px){.pc-aw-steps{grid-template-columns:1fr}.pc-aw-filter-row{align-items:flex-start}}
 
 /* Focused appointment detail: overview stays visible and each section has its own tab. */
+/* NOTE SỬA - ADMIN/STAFF: kích thước hộp chi tiết. */
 .pc-appt-dialog.modal-wide{width:min(100%,1040px);max-width:1040px;max-height:min(92dvh,1000px);padding:0;display:flex;flex-direction:column;overflow:hidden;border-radius:16px}
 .pc-appt-dialog>.modal-head{flex:none;margin:0;padding:19px 26px 15px;border-bottom:1px solid #e5e9ec}
 .pc-appt-dialog>.modal-head h2{font-size:19px}

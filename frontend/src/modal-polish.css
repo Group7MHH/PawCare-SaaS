@@ -1,3 +1,8 @@
+/*
+ * NOTE SỬA - CSS | MODAL, FORM THÚ CƯNG
+ * - Tìm .modal, .modal-wide, .pc-pet-editor, .pc-pet-editor-form. Đổi max-width, padding, gap, grid-template-columns; tránh làm mất cuộn nội dung và nút đóng ở mobile. Form nằm ở PetEditor.tsx.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 /* Viewport-level modal overlay. A portal prevents transformed page ancestors
    from creating a containing block for a fixed-position backdrop. */
 .pc-modal-root.modal-backdrop{

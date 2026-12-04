@@ -1,3 +1,8 @@
+/*
+ * NOTE SỬA - CSS | BỐ CỤC TRANG VÀ CÁC KHỐI DÙNG CHUNG
+ * - Tìm className từ TSX (bỏ dấu ngoặc kép và thêm dấu chấm). Đổi số cột bằng grid-template-columns; khoảng cách bằng gap; bề rộng bằng width/max-width. Kiểm tra media query cho mobile.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 /* PawCare design system v1 — lớp giao diện cho các trang chức năng (giai đoạn 2). Nạp sau styles.css. */
 
 /* ---------- Lưới nội dung ---------- */

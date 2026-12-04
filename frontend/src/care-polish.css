@@ -1,3 +1,9 @@
+/*
+ * NOTE SỬA - CSS | HỒ SƠ THÚ CƯNG, HERO VÀ DỊCH VỤ
+ * - Tìm .pc-record-card, .pc-record-collection, .pc-pets-tools, .pc-services-collection hoặc className của phần muốn sửa. Đổi số cột bằng grid-template-columns, chiều cao ảnh bằng height, khoảng cách bằng gap/padding.
+ * - Đổi style riêng bằng selector giới hạn theo trang; kiểm tra màn hình nhỏ.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 
 /* PAWCARE CARE JOURNAL 2026 — unified editorial polish and interaction system */
 :root{

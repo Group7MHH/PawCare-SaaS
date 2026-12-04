@@ -1,3 +1,8 @@
+/*
+ * NOTE SỬA - CSS | HIỂN THỊ QUY TRÌNH, MENU VÀ BẢNG
+ * - Đây là lớp điều chỉnh bổ sung; tìm selector từ màn hình đang sửa. Đổi chữ bằng TSX, tránh thay white-space/overflow-wrap tùy tiện khiến bảng tràn. Kiểm tra cả Admin/Staff.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 /* PawCare workflow integrity: explicit cashflow breakdown and missed appointments. */
 .nb-app .pc-finance-ledger{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:16px 0 18px}
 .nb-app .pc-finance-ledger>span{display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:12px 11px;border:1px solid rgba(126,156,151,.28);border-radius:11px;background:rgba(251,252,247,.7)}

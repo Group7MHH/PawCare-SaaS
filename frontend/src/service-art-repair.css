@@ -1,3 +1,8 @@
+/*
+ * NOTE SỬA - CSS | HÌNH MINH HỌA DỊCH VỤ
+ * - Tìm selector liên quan đến hình dịch vụ từ ServiceCards/BrandArtwork. Đổi kích thước bằng width/height hoặc object-fit; giữ tỷ lệ hình, kiểm tra danh mục và đặt lịch.
+ * Tra cứu: docs/CODE_MAP.md.
+ */
 /* PawCare service artwork visibility repair.
    Every service SVG has a numeric 420×320 viewBox; never crop the scene. */
 .nb-app .pc-service-plan-top{
