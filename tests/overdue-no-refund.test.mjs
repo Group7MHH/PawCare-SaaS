@@ -1,10 +1,11 @@
+import {readPageSource} from './helpers/read-page-source.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 
 test('Admin filters display All first and overdue bookings last, default All',()=>{
- const ui=read('frontend/src/pages/AdminAppointments.tsx');
+ const ui=readPageSource('frontend/src/pages/AdminAppointments.tsx');
  assert.ok(ui.includes("[overdueOnly,setOverdueOnly]=useState(user?.role==='admin'&&searchParams.get('overdue')==='true')"));
  assert.ok(ui.includes('&overdue=${overdueOnly?\'true\':\'false\'}'));
  assert.ok(ui.includes('Lịch quá hẹn'));
@@ -31,7 +32,7 @@ test('No refund buttons, refund API action, or refunds newly generated on cancel
  assert.ok(!booking.includes("THEN 'refund_required'"));
  assert.ok(booking.includes("if(payment&&!['unpaid','awaiting_payment','void'].includes(payment.status))"));
  assert.ok(booking.includes("UPDATE payments SET status='void'"));
- const customer=read('frontend/src/pages/MyAppointments.tsx');
+ const customer=readPageSource('frontend/src/pages/MyAppointments.tsx');
  assert.ok(customer.includes("['unpaid','awaiting_payment','void'].includes(a.payment_status)"));
 });
 test('Legacy refund status codes stay supported for read-only records without migration',()=>{
@@ -40,5 +41,5 @@ test('Legacy refund status codes stay supported for read-only records without mi
  assert.ok(payments.includes("'refunded'"));
  const panel=read('frontend/src/components/PaymentPanel.tsx');
  assert.ok(panel.includes("refund_required:'Cần hoàn tiền'"));
- assert.ok(!read('frontend/src/pages/AdminAppointments.tsx').includes("{v:'refund_required',t:'Cần hoàn tiền'}"));
+ assert.ok(!readPageSource('frontend/src/pages/AdminAppointments.tsx').includes("{v:'refund_required',t:'Cần hoàn tiền'}"));
 });

@@ -1,56 +1,21 @@
+import {AppointmentDetailSummary} from '../components/appointments/AppointmentDetailSummary';
+import {WorkflowGuide} from '../components/appointments/WorkflowGuide';
+import {AppointmentProgress} from '../components/appointments/AppointmentProgress';
+import {AdminStaffAppointmentsHeader} from '../components/appointments/AdminStaffAppointmentsHeader';
 import {useEffect,useState,type FormEvent} from 'react';
 import {useSearchParams} from 'react-router-dom';
 import {useQuery,useMutation,useQueryClient} from '@tanstack/react-query';
-import {CalendarDays,ChevronLeft,ChevronRight,ArrowRight,AlertTriangle} from 'lucide-react';
+import {CalendarDays,ChevronLeft,ChevronRight,AlertTriangle} from 'lucide-react';
 import {toast} from 'react-hot-toast';
 import {PaymentPanel} from '../components/PaymentPanel';
 import {AppointmentPetProfile} from '../components/AppointmentPetProfile';
 import {api,dateTime,errorMessage,json,money,type Appointment,type Staff} from '../lib/api';
 import {useAuth} from '../lib/auth';
-import {PageTitle,Panel,TableWrap,Loading,Empty,ErrorNotice,Modal,Field,SearchBox} from '../components/UI';
+import {Panel,TableWrap,Loading,Empty,ErrorNotice,Modal,Field,SearchBox} from '../components/UI';
 const states=[{v:'pending',t:'Chờ xử lý'},{v:'confirmed',t:'Đã xác nhận'},{v:'in_progress',t:'Đang thực hiện'},{v:'completed',t:'Hoàn thành'},{v:'cancelled',t:'Đã hủy'}];
 const adminChoices:Record<string,string[]>={pending:['pending','cancelled'],confirmed:['confirmed','cancelled'],in_progress:['in_progress','cancelled'],completed:['completed'],cancelled:['cancelled']};
 const paymentLabels:Record<string,string>={unpaid:'Chưa thanh toán',awaiting_payment:'Chờ thanh toán',pending_review:'Chờ đối soát',paid:'Đã thanh toán',refund_required:'Cần hoàn tiền',refunded:'Đã hoàn tiền',void:'Đã hủy thanh toán'};
 const staffChoices:Record<string,string[]>={pending:['pending'],confirmed:['confirmed','in_progress'],in_progress:['in_progress','completed'],completed:['completed'],cancelled:['cancelled']};
-
-/** Pending has two phases: unassigned and assigned but not accepted. */
-const steps=[
- {name:'Chờ phân công',actor:'Admin',task:'Chọn nhân viên phụ trách'},
- {name:'Chờ tiếp nhận',actor:'Staff',task:'Nhận hoặc từ chối lịch'},
- {name:'Đã xác nhận',actor:'Staff',task:'Chuẩn bị chăm sóc'},
- {name:'Đang thực hiện',actor:'Staff',task:'Ghi nhận kết quả'},
- {name:'Hoàn thành',actor:'Hệ thống',task:'Lưu lịch sử chăm sóc'}
-] as const;
-function progressIndex(a:Appointment):number{
- if(a.status==='cancelled')return -1;
- if(a.status==='pending')return a.staff_id?1:0;
- if(a.status==='confirmed')return 2;
- if(a.status==='in_progress')return 3;
- return 4;
-}
-function AppointmentProgress({appointment:a}:{appointment:Appointment}){
- const index=progressIndex(a);
- if(index<0)return <div className="pc-aw-state pc-aw-state-cancelled"><span className="pc-aw-state-title"><span className="pc-aw-dot"/><strong>Đã hủy</strong></span></div>;
- const name=['Chờ Admin phân công','Chờ Staff tiếp nhận','Đã xác nhận','Đang thực hiện','Hoàn thành'][index];
- const detail=a.needs_admin_attention?'Admin cần điều phối':
-   index===0?'Admin cần phân công':
-   index===4?'Đã hoàn thành chăm sóc':
-   a.staff_name?'NV: '+a.staff_name:'Staff phụ trách';
- return <div className={'pc-aw-state pc-aw-state-'+index} aria-label={'Bước '+(index+1)+'/5: '+name}>
-  <div className="pc-aw-state-title"><span className="pc-aw-dot"/><strong>{name}</strong><span className="pc-aw-step-count">{index+1}/5</span></div>
-  <small>{detail}</small>
- </div>;
-}
-function WorkflowGuide(){
- const labels=['Admin phân công','Staff tiếp nhận','Đã xác nhận','Đang thực hiện','Hoàn thành'];
- return <section className="pc-aw-guide" aria-labelledby="pc-aw-heading">
-  <div className="pc-aw-guide-head"><h2 id="pc-aw-heading">Quy trình xử lý lịch hẹn</h2><span>5 bước · từ phân công đến hoàn thành</span></div>
-  <ol className="pc-aw-steps">{steps.map((s,i)=><li key={s.name}>
-   <span className="pc-aw-step-no">{i+1}</span><strong>{labels[i]}</strong>
-   {i<steps.length-1&&<ArrowRight className="pc-aw-step-arrow" size={14} aria-hidden="true"/>}
-  </li>)}</ol>
- </section>;
-}
 
 export function AdminAppointments(){const {user}=useAuth();const [searchParams,setSearchParams]=useSearchParams();const [page,setPage]=useState(1),[sort,setSort]=useState('id_desc'),[status,setStatus]=useState('all'),[overdueOnly,setOverdueOnly]=useState(user?.role==='admin'&&searchParams.get('overdue')==='true'),[search,setSearch]=useState(''),[selected,setSelected]=useState<Appointment|null>(null),[rescheduleAt,setRescheduleAt]=useState(''),[edit,setEdit]=useState({status:'pending',staff_id:'',notes:'',care_result:''});const [detailTab,setDetailTab]=useState<'manage'|'pet'|'payment'>('manage');const qc=useQueryClient();const list=useQuery({queryKey:['admin-appointments',page,status,search,overdueOnly,sort],queryFn:()=>api<{items:Appointment[];total:number;limit:number}>(`/appointments?page=${page}&limit=15&sort=${sort}&status=${status}&overdue=${overdueOnly?'true':'false'}&search=${encodeURIComponent(search)}`),refetchInterval:15000,refetchOnWindowFocus:'always',staleTime:0});const staff=useQuery({queryKey:['staff'],queryFn:()=>api<{items:Staff[]}>('/staff')});const save=useMutation({mutationFn:()=>api(`/appointments/${selected?.id}`,json('PATCH',{status:edit.status,...(user?.role==='admin'?{staff_id:edit.staff_id?Number(edit.staff_id):null}:{}),notes:edit.notes,...(user?.role==='staff'&&edit.status==='completed'?{care_result:edit.care_result.trim()}:{})})),onSuccess:()=>{qc.invalidateQueries({queryKey:['admin-appointments']});qc.invalidateQueries({queryKey:['appointments']});qc.invalidateQueries({queryKey:['staff-work']});qc.invalidateQueries({queryKey:['pet']});qc.invalidateQueries({queryKey:['dashboard']});setSelected(null);toast.success('Đã cập nhật lịch hẹn');},onError:e=>toast.error(errorMessage(e))});const reschedule=useMutation({mutationFn:()=>{
  const start=new Date(rescheduleAt+':00+07:00');
@@ -62,7 +27,7 @@ export function AdminAppointments(){const {user}=useAuth();const [searchParams,s
  const detail=useQuery({queryKey:['appointment-detail',user?.id,requestedId],queryFn:()=>api<{appointment:Appointment}>(`/appointments/${requestedId}`),enabled:!!requestedId&&/^\d+$/.test(requestedId)});
  useEffect(()=>{if(!requestedId)return;if(detail.data){open(detail.data.appointment);setSearchParams(previous=>{const next=new URLSearchParams(previous);next.delete('appointment');return next;},{replace:true});}else if(detail.error){toast.error(errorMessage(detail.error));setSearchParams(previous=>{const next=new URLSearchParams(previous);next.delete('appointment');return next;},{replace:true});}},[requestedId,detail.data,detail.error]);
  return <div className="pc-aw-page">
- <PageTitle eyebrow="VẬN HÀNH & CHĂM SÓC" title={user?.role==='admin'?'Quản lý lịch hẹn và thanh toán':'Quản lý lịch hẹn'} description={user?.role==='staff'?'Theo dõi và cập nhật lịch được giao.':'Phân công nhân viên và theo dõi dịch vụ chăm sóc.'}/>
+ <AdminStaffAppointmentsHeader role={user?.role}/>
  <WorkflowGuide/>
  <Panel className="pc-aw-panel" title="Danh sách đặt lịch">
   <div className="pc-aw-controls">
@@ -93,20 +58,7 @@ export function AdminAppointments(){const {user}=useAuth();const [searchParams,s
  </Panel>
  {selected&&<Modal title={`Chi tiết lịch hẹn #${String(selected.id).padStart(4,'0')}`} wide className="pc-appt-dialog" onClose={()=>setSelected(null)}>
   <div className="pc-appt-detail-view">
-   <div className="pc-appt-detail-top">
-    <div className="pc-appt-detail-hero">
-     <div className="pc-appt-detail-service"><span>DỊCH VỤ ĐÃ ĐẶT</span><h3>{selected.service_name}</h3><p>Thú cưng: <strong>{selected.pet_name}</strong></p></div>
-     <AppointmentProgress appointment={selected}/>
-    </div>
-    <dl className="pc-appt-detail-facts">
-     <div><dt>Khách hàng</dt><dd>{selected.customer_name}</dd></div>
-     <div><dt>Ngày giờ hẹn</dt><dd>{dateTime(selected.starts_at)}</dd></div>
-     <div><dt>Nhân viên</dt><dd>{selected.staff_name||'Chưa phân công'}</dd></div>
-     <div><dt>Thành tiền</dt><dd>{money(selected.price_snapshot)}</dd></div>
-    </dl>
-    {selected.is_overdue&&<div className="pc-attention-note pc-appt-alert">Lịch đã quá giờ hẹn. Admin cần liên hệ khách và nhân viên để xử lý; hệ thống không tự hủy lịch.</div>}
-    {selected.needs_admin_attention&&!selected.is_overdue&&<div className="pc-attention-note pc-appt-alert">{selected.assignment_note||'Cần Admin phân công nhân viên khác'}</div>}
-   </div>
+   <AppointmentDetailSummary selected={selected}/>
    <div className="pc-appt-detail-tabs" role="group" aria-label="Nội dung chi tiết lịch hẹn">
     <button type="button" aria-pressed={detailTab==='manage'} className={detailTab==='manage'?'active':''} onClick={()=>setDetailTab('manage')}>Xử lý lịch</button>
     <button type="button" aria-pressed={detailTab==='pet'} className={detailTab==='pet'?'active':''} onClick={()=>setDetailTab('pet')}>Hồ sơ thú cưng</button>

@@ -1,10 +1,13 @@
+import {PaymentStatistics} from '../components/payments/PaymentStatistics';
+import {PaymentIntroduction} from '../components/payments/PaymentIntroduction';
+import {CustomerPaymentsHeader} from '../components/payments/CustomerPaymentsHeader';
 import {useEffect,useRef,useState} from 'react';
 import {useQuery} from '@tanstack/react-query';
 import {Link} from 'react-router-dom';
-import {ArrowRight,CalendarDays,CheckCircle2,ChevronLeft,ChevronRight,Clock3,Landmark,ReceiptText,Search,ShieldCheck,WalletCards,X} from 'lucide-react';
+import {ArrowRight,CalendarDays,ChevronLeft,ChevronRight,Landmark,Search,ShieldCheck,WalletCards,X} from 'lucide-react';
 import {api,dateTime,errorMessage,money} from '../lib/api';
-import {type Payment,PaymentPanel, type PaymentStatus} from '../components/PaymentPanel';
-import {PageTitle,Loading,ErrorNotice,Empty} from '../components/UI';
+import {type Payment,PaymentPanel,type PaymentStatus} from '../components/PaymentPanel';
+import {Loading,ErrorNotice,Empty} from '../components/UI';
 
 type PaymentSummary={
  total:number;unpaid:number;awaiting_payment:number;pending_review:number;paid:number;
@@ -62,32 +65,9 @@ export function CustomerPayments(){
  const select=(p:Payment)=>setSelectedId(p.appointment_id);
  const active=selectedId!==null;
  return <div className="pc-customer-payments">
-  <PageTitle eyebrow="TÀI CHÍNH CÁ NHÂN" title="Thanh toán"
-   description="Theo dõi số tiền, mã giao dịch và tiến độ đối soát mọi lịch chăm sóc tại một nơi."
-   action={<Link className="button button-primary" to="/book"><CalendarDays size={16}/> Đặt lịch mới</Link>}/>
-  <section className="pc-wallet-intro" aria-label="Tổng quan thanh toán">
-   <div className="pc-wallet-intro-copy">
-    <span className="pc-wallet-index">PAWCARE / PAYMENT JOURNAL</span>
-    <h2>Mọi khoản chăm sóc, rõ ràng từng bước.</h2>
-    <p>Tiền mặt được ghi nhận sau khi thu tại quầy; xác nhận chuyển khoản chỉ là mô phỏng trong PawCare. Không cung cấp mật khẩu hay mã OTP ngân hàng.</p>
-    <span className="pc-wallet-trust"><ShieldCheck size={16}/> Theo dõi thanh toán thủ công và demo</span>
-   </div>
-   <div className="pc-wallet-ledger" aria-hidden="true">
-    <span className="pc-wallet-ledger-tape"/>
-    <div className="pc-wallet-ledger-sheet">
-     <span className="pc-wallet-ledger-top">CARE / LEDGER <b>01</b></span>
-     <span className="pc-wallet-ledger-stamp"><ReceiptText size={35} strokeWidth={1.4}/></span>
-     <i/><i/><i/>
-     <span className="pc-wallet-ledger-bottom"><CheckCircle2 size={16}/> DEMO LEDGER</span>
-    </div>
-   </div>
-  </section>
-  <section className="pc-wallet-stats" aria-label="Thống kê giao dịch">
-   <div className="pc-wallet-stat"><span className="pc-wallet-stat-index">01 / GIAO DỊCH</span><strong>{summary?.total??'—'}</strong><small>Tổng số giao dịch</small><ReceiptText size={22} aria-hidden="true"/></div>
-   <div className="pc-wallet-stat"><span className="pc-wallet-stat-index">02 / CHỜ THANH TOÁN</span><strong>{summary?(summary.unpaid+summary.awaiting_payment):'—'}</strong><small>Tiền mặt chưa thu và chuyển khoản chưa thực hiện</small><WalletCards size={22} aria-hidden="true"/></div>
-   <div className="pc-wallet-stat"><span className="pc-wallet-stat-index">03 / ĐANG ĐỐI SOÁT</span><strong>{summary?.pending_review??'—'}</strong><small>Admin đang kiểm tra</small><Clock3 size={22} aria-hidden="true"/></div>
-   <div className="pc-wallet-stat pc-wallet-stat--paid"><span className="pc-wallet-stat-index">04 / ĐÃ XÁC NHẬN</span><strong>{summary?money(Number(summary.paid_amount)):'—'}</strong><small>{summary?.paid??0} giao dịch đã thanh toán</small><CheckCircle2 size={22} aria-hidden="true"/></div>
-  </section>
+  <CustomerPaymentsHeader action={<Link className="button button-primary" to="/book"><CalendarDays size={16}/> Đặt lịch mới</Link>}/>
+  <PaymentIntroduction/>
+  <PaymentStatistics summary={summary}/>
   <section className="pc-wallet-section" aria-label="Danh sách thanh toán">
    <header className="pc-wallet-section-head"><div><span className="pc-wallet-overline">01 / LỊCH SỬ GIAO DỊCH</span><h2>Sổ thanh toán</h2><p>Chọn một giao dịch để xem số tiền, nội dung chuyển khoản và trạng thái mới nhất.</p></div><span className="pc-wallet-count" aria-live="polite">{query.data?.total??0} kết quả</span></header>
    <div className="pc-wallet-toolbar">

@@ -1,6 +1,8 @@
 import {useState,type FormEvent} from 'react';
 import {Link,Navigate} from 'react-router-dom';
-import {ArrowRight,Eye,EyeOff,PawPrint,ShieldCheck,CalendarCheck2,ClipboardList,Stethoscope,LoaderCircle} from 'lucide-react';
+import {ArrowRight,Eye,EyeOff,ShieldCheck,LoaderCircle} from 'lucide-react';
+import {AuthIntroduction} from '../components/auth/AuthIntroduction';
+import {AuthFormHeader} from '../components/auth/AuthFormHeader';
 import {toast} from 'react-hot-toast';
 import {useAuth} from '../lib/auth';
 import {errorMessage} from '../lib/api';
@@ -13,24 +15,9 @@ export function AuthPage({mode}:{mode:'login'|'register'}){
  const isLogin=mode==='login';
  async function submit(e:FormEvent){e.preventDefault();setBusy(true);try{if(isLogin)await login(form.email,form.password);else await register(form);toast.success(isLogin?'Đăng nhập thành công':'Tạo tài khoản thành công');}catch(err){toast.error(errorMessage(err));}finally{setBusy(false);}}
  return <div className="auth-shell">
-  <section className="au-story" aria-label="Giới thiệu PawCare">
-   <div className="au-logo"><span className="sb-mark"><PawPrint size={21} fill="currentColor"/></span>PawCare</div>
-   <div>
-    <h1>Sổ khám của bé, <em>luôn trong tầm tay.</em></h1>
-    <p className="lead">Lưu hồ sơ thú cưng, theo dõi hành trình chăm sóc và đặt lịch với cửa hàng chỉ trong vài bước.</p>
-    <div className="au-book">
-     <div><ClipboardList size={20}/><span>Hồ sơ từng bé được ghi chép rõ ràng</span></div>
-     <div><CalendarCheck2 size={20}/><span>Đặt lịch nhiều dịch vụ trong một lần</span></div>
-     <div><Stethoscope size={20}/><span>Nhân viên cập nhật kết quả chăm sóc</span></div>
-    </div>
-   </div>
-   <small>© {new Date().getFullYear()} PawCare · Sổ khám thú cưng</small>
-  </section>
+  <AuthIntroduction/>
   <div className="auth-form-area"><div className="auth-card">
-   <div className="au-mbrand"><span className="sb-mark"><PawPrint size={20} fill="currentColor"/></span>PawCare</div>
-   <span className="eyebrow">{isLogin?'Đăng nhập':'Tạo tài khoản'}</span>
-   <h2>{isLogin?'Chào mừng bạn quay lại':'Bắt đầu cuốn sổ của bé'}</h2>
-   <p>{isLogin?'Đăng nhập để tiếp tục quản lý lịch chăm sóc.':'Tạo tài khoản để lưu hồ sơ và đặt lịch cho thú cưng.'}</p>
+   <AuthFormHeader isLogin={isLogin}/>
    <form onSubmit={submit} className="form-stack">
     {!isLogin&&<label className="field"><span>Họ và tên</span><input autoComplete="name" required minLength={2} maxLength={120} pattern="[\p{L}\p{M} ]+" title="Chỉ nhập chữ và khoảng trắng" placeholder="Nguyễn Văn A" value={form.full_name} onChange={e=>setForm({...form,full_name:e.target.value})}/></label>}
     <label className="field"><span>Địa chỉ email</span><input type="email" autoComplete="email" required placeholder="ban@example.com" value={form.email} onChange={e=>setForm({...form,email:e.target.value})}/></label>

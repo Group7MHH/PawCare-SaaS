@@ -1,9 +1,10 @@
+import {TeamHeader} from '../components/staff/TeamHeader';
 import {Link} from 'react-router-dom';
 import {useQuery,useMutation,useQueryClient} from '@tanstack/react-query';
 import {toast} from 'react-hot-toast';
 import {api,errorMessage,json} from '../lib/api';
 import {useAuth} from '../lib/auth';
-import {PageTitle,Panel,TableWrap,Loading,ErrorNotice,Empty} from '../components/UI';
+import {Panel,TableWrap,Loading,ErrorNotice,Empty} from '../components/UI';
 
 type Member={user_id:number;full_name:string;email:string;role:string;is_active:boolean};
 export function Team(){
@@ -14,9 +15,7 @@ export function Team(){
   onSuccess:()=>{qc.invalidateQueries({queryKey:['members',id]});qc.invalidateQueries({queryKey:['staff']});qc.invalidateQueries({queryKey:['admin-accounts']});toast.success('Đã cập nhật trạng thái nhân viên');},
   onError:e=>toast.error(errorMessage(e))
  });
- return <><PageTitle eyebrow="NHÂN SỰ" title="Thành viên cửa hàng"
-  description="Danh sách Staff và Admin. Cấp hoặc thu hồi quyền Staff trực tiếp trong Quản lý tài khoản."
-  action={<Link className="button button-primary" to="/admin/accounts">Quản lý tài khoản</Link>}/>
+ return <><TeamHeader action={<Link className="button button-primary" to="/admin/accounts">Quản lý tài khoản</Link>}/>
   {!id?<ErrorNotice message="Cửa hàng chưa được cấu hình"/>:
    <Panel title="Nhân sự & vai trò" sub="Không sử dụng lời mời bằng liên kết.">
     {q.isLoading?<Loading/>:q.error?<ErrorNotice message={errorMessage(q.error)}/>:

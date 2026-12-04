@@ -1,3 +1,4 @@
+import {readPageSource} from './helpers/read-page-source.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, existsSync} from 'node:fs';
@@ -39,14 +40,14 @@ test('design system and second layer of page styles are loaded',()=>{
  assert.ok(existsSync(new URL('../frontend/src/pages.css',import.meta.url)));
 });
 test('booking remains backed by live API and supports multi-service limits',()=>{
- const booking=read('frontend/src/pages/Booking.tsx');
+ const booking=readPageSource('frontend/src/pages/Booking.tsx');
  for(const snippet of ['service_ids:serviceIds','totalPrice=selected.reduce','duration=selected.reduce','/appointments/availability','<ServiceCards','session.user.role'])
   assert.ok(booking.includes(snippet),snippet);
  assert.ok(booking.includes('duration<=600'));
  assert.match(booking,/aria-pressed/);
 });
 test('services use actual API prices and navigate to booking',()=>{
- const ui=read('frontend/src/pages/CustomerServices.tsx'),cards=read('frontend/src/components/ServiceCards.tsx');
+ const ui=readPageSource('frontend/src/pages/CustomerServices.tsx'),cards=read('frontend/src/components/ServiceCards.tsx');
  assert.ok(ui.includes("api<{items:Service[]}>('/services')"));
  assert.match(ui,/<PageHero eyebrow="DỊCH VỤ"/);
  assert.match(ui,/<ServiceCards services=\{services\.data\?\.items\|\|\[\]\}/);
@@ -54,7 +55,7 @@ test('services use actual API prices and navigate to booking',()=>{
   assert.ok(cards.includes(snippet),snippet);
 });
 test('Customer landing directs to live pages; pet records keep real data',()=>{
- const overview=read('frontend/src/pages/Overview.tsx'),pets=read('frontend/src/pages/Pets.tsx');
+ const overview=readPageSource('frontend/src/pages/Overview.tsx'),pets=readPageSource('frontend/src/pages/Pets.tsx');
  assert.match(overview,/className="nb-customer-cover/);
  assert.match(overview,/pc-home-shortcuts-grid/);
  for(const route of ['/book','/pets','/my-appointments','/payments'])assert.ok(overview.includes(route),route);
@@ -64,7 +65,7 @@ test('Customer landing directs to live pages; pet records keep real data',()=>{
  assert.match(pets,/filteredRecords=records\.filter/);
 });
 test('Admin assignment and Staff workflow remain connected',()=>{
- const staff=read('frontend/src/pages/StaffDashboard.tsx'),admin=read('frontend/src/pages/AdminAppointments.tsx');
+ const staff=readPageSource('frontend/src/pages/StaffDashboard.tsx'),admin=readPageSource('frontend/src/pages/AdminAppointments.tsx');
  assert.ok(staff.includes('/appointments?active_work=true'));
  assert.ok(staff.includes('/staff/appointments'));
  assert.ok(!staff.includes('/appointments?pool=true'));

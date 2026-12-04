@@ -1,3 +1,4 @@
+import {readPageSource} from './helpers/read-page-source.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -6,7 +7,7 @@ const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 test('Admin bank editor is embedded in Admin profile only, no sidebar link',()=>{
  const profile=read('frontend/src/pages/Profile.tsx');
  const sidebar=read('frontend/src/components/Layout.tsx');
- const settings=read('frontend/src/pages/AdminBankSettings.tsx');
+ const settings=readPageSource('frontend/src/pages/AdminBankSettings.tsx');
  assert.ok(profile.includes("{user?.role==='admin'&&<AdminBankSettings embedded/>}"));
  assert.ok(settings.includes('embedded=false'));
  assert.ok(settings.includes('pc-profile-bank-title'));
@@ -27,7 +28,7 @@ test('Admin-only reconciliation retains locking, audit, and historical bank migr
  assert.ok(read('backend/src/migrate.ts').includes('011_staff_payment_reconciliation.sql'));
 });
 test('Staff sees payment status without financial actions; refund operations removed',()=>{
- const appointments=read('frontend/src/pages/AdminAppointments.tsx');
+ const appointments=readPageSource('frontend/src/pages/AdminAppointments.tsx');
  const payment=read('frontend/src/components/PaymentPanel.tsx');
  assert.ok(appointments.includes("selected.staff_id===user.id&&selected.status!=='pending'"));
  assert.ok(appointments.includes('appointmentId={selected.id} staff'));
@@ -40,5 +41,5 @@ test('Staff sees payment status without financial actions; refund operations rem
  assert.ok(payment.includes('trạng thái thanh toán chỉ được xác nhận trong PawCare'));
  assert.ok(payment.includes('{admin&&<div className="pc-payment-reconcile">'));
  assert.ok(!payment.includes("confirm_refund"));
- assert.ok(!read('frontend/src/pages/CustomerPayments.tsx').includes('confirm_paid'));
+ assert.ok(!readPageSource('frontend/src/pages/CustomerPayments.tsx').includes('confirm_paid'));
 });

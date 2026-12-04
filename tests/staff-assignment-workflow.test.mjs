@@ -1,3 +1,4 @@
+import {readPageSource} from './helpers/read-page-source.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -36,7 +37,7 @@ test('Staff decline sends appointment back to Admin for reassignment',()=>{
 
 test('Customers cannot choose a Staff member and Staff cannot fetch open queue',()=>{
  const api=read('backend/src/routes/appointments.ts');
- const booking=read('frontend/src/pages/Booking.tsx');
+ const booking=readPageSource('frontend/src/pages/Booking.tsx');
  const logic=read('backend/src/lib/scheduling.ts');
  assert.ok(api.includes("if(d.staff_id!==undefined&&req.user!.role!=='admin')"));
  assert.ok(api.includes("const preferredStaff=req.user!.role==='admin'?(d.staff_id??null):null"));
@@ -51,8 +52,8 @@ test('Customers cannot choose a Staff member and Staff cannot fetch open queue',
 });
 
 test('Admin assigns, Staff accepts or declines without a public open queue',()=>{
- const page=read('frontend/src/pages/AdminAppointments.tsx');
- const staff=read('frontend/src/pages/StaffDashboard.tsx');
+ const page=readPageSource('frontend/src/pages/AdminAppointments.tsx');
+ const staff=readPageSource('frontend/src/pages/StaffDashboard.tsx');
  const admin=read('frontend/src/pages/AdminDashboard.tsx');
  assert.ok(page.includes('Admin phân công nhân viên phụ trách'));
  assert.ok(page.includes("decision.mutate('accept')"));

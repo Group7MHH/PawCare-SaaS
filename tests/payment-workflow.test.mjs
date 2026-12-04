@@ -1,3 +1,4 @@
+import {readPageSource} from './helpers/read-page-source.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -32,7 +33,7 @@ test('manual bank notice cannot mark paid, Admin must reconcile before success',
  assert.ok(route.includes("role_audit_logs"));
 });
 test('payment is available in booking, customer appointments and Admin dialog',()=>{
- const booking=read('frontend/src/pages/Booking.tsx'),mine=read('frontend/src/pages/MyAppointments.tsx'),admin=read('frontend/src/pages/AdminAppointments.tsx');
+ const booking=readPageSource('frontend/src/pages/Booking.tsx'),mine=readPageSource('frontend/src/pages/MyAppointments.tsx'),admin=readPageSource('frontend/src/pages/AdminAppointments.tsx');
  assert.ok(booking.includes('payment_method:paymentMethod'));
  assert.ok(booking.includes('pc-checkout-methods'));
  assert.ok(mine.includes('<PaymentPanel'));
@@ -72,7 +73,7 @@ test('cancelled transfer is never marked paid and requires Admin handling',()=>{
 test('payment changes are only executed by Admin and Staff has read-only access',()=>{
  const backend=read('backend/src/routes/payments.ts');
  const ui=read('frontend/src/components/PaymentPanel.tsx');
- const appointment=read('frontend/src/pages/AdminAppointments.tsx');
+ const appointment=readPageSource('frontend/src/pages/AdminAppointments.tsx');
  const reconcile=backend.slice(backend.indexOf("router.post('/:id/reconcile'"));
  assert.ok(reconcile.includes("requireRole('admin')"));
  assert.ok(!reconcile.includes("requireRole('admin','staff')"));

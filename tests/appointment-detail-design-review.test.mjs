@@ -1,10 +1,11 @@
+import {readPageSource} from './helpers/read-page-source.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 
 test('Appointment detail uses focused tabs and summary without changing actions',()=>{
- const page=read('frontend/src/pages/AdminAppointments.tsx');
+ const page=readPageSource('frontend/src/pages/AdminAppointments.tsx');
  const ui=read('frontend/src/components/UI.tsx');
  const css=read('frontend/src/appointment-workflow.css');
  assert.ok(page.includes('pc-appt-detail-tabs'));
@@ -16,7 +17,7 @@ test('Appointment detail uses focused tabs and summary without changing actions'
  assert.ok(css.includes('@media(max-width:540px)'));
 });
 test('Customer dashboard removes three requested preview modules',()=>{
- const overview=read('frontend/src/pages/Overview.tsx');
+ const overview=readPageSource('frontend/src/pages/Overview.tsx');
  assert.ok(overview.includes('<CustomerDashboardHeader firstName={firstName}/>'));
  const page=[overview,read('frontend/src/components/dashboard/CustomerDashboardHeader.tsx')].join('\n');
  assert.ok(!page.includes('className="nb-index-strip nb-enter"'));

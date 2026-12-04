@@ -14,9 +14,9 @@ Mở VS Code tại thư mục repo. Dùng **Ctrl+P** để tìm tên file, **Ctr
 | Admin: các lịch vừa hoàn thành | frontend/src/components/dashboard/AdminCompletedAppointments.tsx |
 | Admin: gọi API, lịch quá hẹn, bố cục các khối | frontend/src/pages/AdminDashboard.tsx |
 | Staff: tiêu đề, mô tả, nút mở bàn công việc | frontend/src/components/dashboard/StaffDashboardHeader.tsx |
-| Staff: danh sách công việc, thời gian, số liệu | frontend/src/pages/StaffDashboard.tsx |
+| Staff: danh sách công việc, thời gian, số liệu | frontend/src/components/dashboard/StaffAssignedAppointments.tsx; StaffSchedule.tsx; StaffWorkStats.tsx |
 | Customer: lời chào và tiêu đề | frontend/src/components/dashboard/CustomerDashboardHeader.tsx |
-| Customer: cover, nút đặt lịch, shortcut | frontend/src/pages/Overview.tsx |
+| Customer: cover, nút đặt lịch, shortcut | frontend/src/components/dashboard/CustomerWelcomeCover.tsx; CustomerQuickLinks.tsx |
 
 Ví dụ: đổi “Toàn cảnh vận hành.” trong AdminDashboardHeader.tsx tại thẻ h1. Muốn đổi màu chữ “vận hành”, tìm `.nb-admin-intro h1 em` trong frontend/src/notebook.css. Kiểm tra các CSS override phía sau trước khi đổi kích thước/spacing.
 
@@ -57,3 +57,26 @@ Ví dụ: đổi “Toàn cảnh vận hành.” trong AdminDashboardHeader.tsx 
 ## 4. Kiểm tra sau khi sửa
 
 Chạy npm run dev để xem localhost; npm run build, npm run test và các regression tests trước khi merge. Không commit .env. Không cần sửa database để đổi chữ, màu hoặc bố cục.
+
+## 5. Component theo màn hình (đợt tái cấu trúc thứ hai)
+
+Mỗi dòng dưới đây chỉ đến thư mục trong `frontend/src/components/`. Các file trong `pages/` vẫn điều phối route, dữ liệu, trạng thái và các thao tác. Không thay đổi API hoặc database khi chỉ sửa văn bản hoặc giao diện.
+
+| Màn hình | Thư mục | File cần mở |
+|---|---|---|
+| Staff / Công việc của tôi | dashboard/ | StaffDashboardHeader.tsx, StaffWorkStats.tsx, StaffAssignedAppointments.tsx, StaffSchedule.tsx, StaffWorkNote.tsx |
+| Customer / Tổng quan | dashboard/ | CustomerDashboardHeader.tsx, CustomerWelcomeCover.tsx, CustomerQuickLinks.tsx |
+| Đăng nhập / đăng ký | auth/ | AuthIntroduction.tsx, AuthFormHeader.tsx |
+| Đặt lịch | booking/ | BookingHeader.tsx, BookingSteps.tsx, BookingPetServices.tsx, BookingDateTime.tsx, BookingConfirmation.tsx, BookingSummary.tsx |
+| Dịch vụ Customer | services/ | CustomerServicesHeader.tsx, ServiceBookingSteps.tsx, CustomerServicesFooter.tsx; ServiceCards.tsx nằm ngay trong components/ |
+| Thú cưng | pets/ | PetsHeader.tsx, PetDetailHeader.tsx, PetEditor.tsx, PetRecordCard.tsx |
+| Lịch hẹn Customer | appointments/ | CustomerAppointmentsHeader.tsx, CustomerAppointmentDetails.tsx |
+| Lịch hẹn Admin và Staff | appointments/ | AdminStaffAppointmentsHeader.tsx, WorkflowGuide.tsx, AppointmentProgress.tsx, AppointmentDetailSummary.tsx |
+| Thanh toán | payments/ | CustomerPaymentsHeader.tsx, PaymentIntroduction.tsx, PaymentStatistics.tsx, BankSettingsHeader.tsx, BankAccountPreview.tsx |
+| Quản lý dịch vụ | services/ | AdminCatalogHeader.tsx, ServiceEditor.tsx, ServiceDeleteDialog.tsx |
+| Nhân viên | staff/ | TeamHeader.tsx, StaffEditor.tsx |
+| Khách hàng | customers/ | CustomersHeader.tsx |
+| Tài khoản | accounts/ | AccountsHeader.tsx |
+| Thông tin cá nhân | profile/ | ProfileHeader.tsx, ProfileIdentity.tsx |
+
+Một số bảng và form phức tạp vẫn ở file page vì dùng trực tiếp nhiều state/mutation. Tìm theo tên page ở mục 2. CSS vẫn giữ thứ tự nạp cũ để tránh thay đổi giao diện.
