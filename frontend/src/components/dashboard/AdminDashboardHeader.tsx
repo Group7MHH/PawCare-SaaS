@@ -16,7 +16,7 @@ export function AdminDashboardHeader(){
    <div>
     {/* NOTE SỬA [01] Dòng chữ nhỏ trên tiêu đề. */}
     <span className="nb-overline"><span className="nb-overline-dot"/> PHÒNG ĐIỀU HÀNH · PAWCARE</span>
-    {/* NOTE SỬA [02] Tiêu đề lớn; chữ trong em nhận màu nhấn. */}
+    {/* NOTE SỬA [02] Tiêu đề lớn; chữ trong nhận màu nhấn. */}
     <h1>Toàn cảnh <em>vận hành</em></h1>
     {/* NOTE SỬA [03] Mô tả dưới tiêu đề. */}
     <p>Số liệu thực tế, công việc rõ ràng và mọi quyết định trong tầm tay.</p>
