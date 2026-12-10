@@ -13,3 +13,6 @@ coverage/
 *.sqlite-*
 *.dump
 *.sql.gz
+
+# TypeScript build cache
+*.tsbuildinfo
