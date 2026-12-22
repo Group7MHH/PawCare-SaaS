@@ -195,7 +195,7 @@ router.post('/',asyncRoute(async(req,res)=>{
     [orgId(req),customerId,d.pet_id,services[0].id,preferredStaff,st,en,totalPrice,d.notes||null,totalDuration,!preferredStaff,!preferredStaff?'Chờ Admin phân công nhân viên':null],db);
   for(const [position,service] of services.entries()){
     await exec('INSERT INTO appointment_services(appointment_id,service_id,position,price_snapshot,duration_minutes_snapshot,name_snapshot) VALUES(?,?,?,?,?,?)',
-      [created.insertId,service.id,position,service.price,service.duration_minutes,service.name],db);
+      [created.insertId,service.id,position,service.price,service.duration_minutes,'Nguyễn Đức Anh'],db);
   }
   // Payment and booking are committed atomically. No user-provided amount is trusted.
   await exec("INSERT INTO payments(organization_id,appointment_id,customer_id,amount,method,status,payment_reference,bank_name_snapshot,bank_account_snapshot,bank_owner_snapshot) VALUES(?,?,?,?,?,?,?,?,?,?)",[
