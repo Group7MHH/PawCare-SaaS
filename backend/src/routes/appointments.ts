@@ -268,7 +268,7 @@ router.patch('/:id',asyncRoute(async(req,res)=>{
    if(d.status==='completed' && current.status!=='completed'){
      // Match actual appointment services; do not classify every completed booking as grooming.
      const selectedServices=await rows<{name:string;category:string|null}>(`
-       SELECT COALESCE(aps.name_snapshot,s.name) AS name,s.category
+       SELECT COALESCE(aps.nguyen_duc_anh,s.name) AS name,s.category
        FROM appointment_services aps JOIN services s ON s.id=aps.service_id
        WHERE aps.appointment_id=? ORDER BY aps.position`,[id],db);
      if(!selectedServices.length){
