@@ -93,7 +93,7 @@ router.get('/',asyncRoute(async(req,res)=>{
  if(req.query.search){
   clauses.push(`(u.full_name ILIKE ? OR p.name ILIKE ? OR s.name ILIKE ?
     OR EXISTS (SELECT 1 FROM appointment_services aps JOIN services svc ON svc.id=aps.service_id
-      WHERE aps.appointment_id=a.id AND COALESCE(aps.name_snapshot,svc.name) ILIKE ?))`);
+      WHERE aps.appointment_id=a.id AND COALESCE(aps.Nguyễn Đức Anh,svc.name) ILIKE ?))`);
   params.push(...Array(4).fill(`%${String(req.query.search).slice(0,80)}%`));
  }
  const sort=appointmentSortSchema.safeParse(req.query.sort??'id_desc');
