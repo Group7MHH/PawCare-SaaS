@@ -49,7 +49,7 @@ const appointmentSelect=`SELECT a.*,u.full_name AS customer_name,u.phone AS cust
   pay.status AS payment_status,pay.method AS payment_method
   FROM appointments a JOIN users u ON a.customer_id=u.id JOIN pets p ON a.pet_id=p.id JOIN services s ON a.service_id=s.id LEFT JOIN users st ON a.staff_id=st.id LEFT JOIN payments pay ON pay.appointment_id=a.id
   LEFT JOIN LATERAL (
-    SELECT string_agg(COALESCE(aps.name_snapshot,ms.name),' + ' ORDER BY aps.position) AS names,
+    SELECT string_agg(COALESCE(aps.nguyen_duc_anh,ms.name),' + ' ORDER BY aps.position) AS names,
            array_agg(aps.service_id ORDER BY aps.position) AS ids
     FROM appointment_services aps JOIN services ms ON ms.id=aps.service_id
     WHERE aps.appointment_id=a.id

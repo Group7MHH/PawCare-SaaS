@@ -42,11 +42,11 @@ router.get('/dashboard',asyncRoute(async(req,res)=>{
   ]);
   const recent=await rows<any>(`SELECT a.id,a.status,a.starts_at,p.name AS pet_name,COALESCE(bundle.names,s.name) AS service_name
   FROM appointments a JOIN pets p ON a.pet_id=p.id JOIN services s ON a.service_id=s.id
-  LEFT JOIN LATERAL(SELECT string_agg(COALESCE(aps.name_snapshot,svc.name),' + ' ORDER BY aps.position) AS names FROM appointment_services aps JOIN services svc ON svc.id=aps.service_id WHERE aps.appointment_id=a.id) bundle ON TRUE
+  LEFT JOIN LATERAL(SELECT string_agg(COALESCE(aps.nguyen_duc_anh,svc.name),' + ' ORDER BY aps.position) AS names FROM appointment_services aps JOIN services svc ON svc.id=aps.service_id WHERE aps.appointment_id=a.id) bundle ON TRUE
   WHERE a.customer_id=? AND a.organization_id=? ORDER BY a.updated_at DESC,a.id DESC LIMIT 5`,[id,req.user!.organization_id??0]);
   const [next]=await rows<any>(`SELECT a.id,a.status,a.starts_at,p.name AS pet_name,COALESCE(bundle.names,s.name) AS service_name
   FROM appointments a JOIN pets p ON a.pet_id=p.id JOIN services s ON a.service_id=s.id
-  LEFT JOIN LATERAL(SELECT string_agg(COALESCE(aps.name_snapshot,svc.name),' + ' ORDER BY aps.position) AS names FROM appointment_services aps JOIN services svc ON svc.id=aps.service_id WHERE aps.appointment_id=a.id) bundle ON TRUE
+  LEFT JOIN LATERAL(SELECT string_agg(COALESCE(aps.nguyen_duc_anh,svc.name),' + ' ORDER BY aps.position) AS names FROM appointment_services aps JOIN services svc ON svc.id=aps.service_id WHERE aps.appointment_id=a.id) bundle ON TRUE
   WHERE a.customer_id=? AND a.organization_id=? AND (a.status='in_progress' OR (a.status IN('pending','confirmed') AND a.starts_at>=now()))
   ORDER BY CASE WHEN a.status='in_progress' THEN 0 ELSE 1 END,a.starts_at ASC LIMIT 1`,[id,req.user!.organization_id??0]);
   res.json({stats:{pets:pets.value,upcoming:upcoming.value,appointments:total.value},next:next?{...next,starts_at:isoUTC(next.starts_at)}:null,recent:recent.map(a=>({...a,starts_at:isoUTC(a.starts_at)}))});return;

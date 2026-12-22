@@ -35,7 +35,7 @@ const select=`SELECT p.*,a.status AS appointment_status,a.staff_id AS staff_id,C
  JOIN pets pet ON pet.id=a.pet_id
  JOIN users u ON u.id=p.customer_id
  LEFT JOIN LATERAL(
-  SELECT string_agg(COALESCE(aps.name_snapshot,svc.name),' + ' ORDER BY aps.position) AS names
+  SELECT string_agg(COALESCE(aps.nguyen_duc_anh,svc.name),' + ' ORDER BY aps.position) AS names
   FROM appointment_services aps JOIN services svc ON svc.id=aps.service_id
   WHERE aps.appointment_id=a.id
  ) bundle ON TRUE`;
