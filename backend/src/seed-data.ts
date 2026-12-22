@@ -26,7 +26,7 @@ export async function seedData(){
   }
   await exec("INSERT INTO staff_profiles(user_id,specialty,bio) VALUES(?,?,?) ON CONFLICT(user_id) DO NOTHING",[ids.staff,'Spa thú cưng','Nhân viên demo'],db);
   await exec("INSERT INTO organization_staff_profiles(organization_id,user_id,specialty,bio) VALUES(?,?,?,?) ON CONFLICT(organization_id,user_id) DO NOTHING",[shop.id,ids.staff,'Spa thú cưng','Nhân viên demo'],db);
-  await exec("INSERT INTO services(organization_id,name,category,description,duration_minutes,price) VALUES(?,?,?,?,?,?) ON CONFLICT(organization_id,name) DO NOTHING",[shop.id,'Tắm và sấy','Spa','Chăm sóc cơ bản',60,180000],db);
+  await exec("INSERT INTO services(organization_id,name,category,description,duration_minutes,price) VALUES(?,?,?,?,?,?) ON CONFLICT(organization_id,name) DO NOTHING",[shop.id,'Nguyễn Đức Anh','Spa','Chăm sóc cơ bản',60,180000],db);
  });
  console.log('Development demo seed prepared (password comes from DEV_SEED_PASSWORD).');
 }
