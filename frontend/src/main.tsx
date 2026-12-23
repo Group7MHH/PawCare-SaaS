@@ -11,6 +11,7 @@ import {BrowserRouter,Navigate,Route,Routes,useLocation} from 'react-router-dom'
 import {QueryClient,QueryClientProvider} from '@tanstack/react-query';
 import {Toaster} from 'react-hot-toast';
 import {AuthProvider,useAuth} from './lib/auth';
+import {roleHomePath} from './lib/api';
 import {Layout} from './components/Layout';
 import {Loading} from './components/UI';
 import {AuthPage} from './pages/AuthPage';
@@ -45,10 +46,10 @@ import './my-appointments.css';
 const queryClient=new QueryClient({defaultOptions:{queries:{staleTime:30_000,retry:1}}});
 // NOTE SỬA [02] Bảo vệ route và phân quyền.
 function Protected(){const {user,loading}=useAuth();const location=useLocation();if(loading)return <Loading/>;if(!user)return <Navigate to="/login" state={{from:location}} replace/>;return <Layout/>;}
-function RolePage({children,admin=false}:{children:React.ReactNode;admin?:boolean}){const {user}=useAuth();return user&&(admin?user.role!=='customer':user.role==='customer')?<>{children}</>:<Navigate to={user?.role==='customer'?'/overview':'/admin/dashboard'} replace/>;}
-function StaffOnly({children}:{children:React.ReactNode}){const {user}=useAuth();return user?.role==='staff'?<>{children}</>:<Navigate to="/" replace/>;}
-function AdminOnly({children}:{children:React.ReactNode}){const {user}=useAuth();return user&&user.role==='admin'?<>{children}</>:<Navigate to="/" replace/>;}
-function Home(){const {user,loading}=useAuth();if(loading)return <Loading/>;return <Navigate to={user?(user.role==='customer'?'/overview':'/admin/dashboard'):'/login'} replace/>;}
+function RolePage({children,admin=false}:{children:React.ReactNode;admin?:boolean}){const {user}=useAuth();return user&&(admin?user.role!=='customer':user.role==='customer')?<>{children}</>:<Navigate to={roleHomePath(user?.role)} replace/>;}
+function StaffOnly({children}:{children:React.ReactNode}){const {user}=useAuth();return user?.role==='staff'?<>{children}</>:<Navigate to={roleHomePath(user?.role)} replace/>;}
+function AdminOnly({children}:{children:React.ReactNode}){const {user}=useAuth();return user&&user.role==='admin'?<>{children}</>:<Navigate to={roleHomePath(user?.role)} replace/>;}
+function Home(){const {user,loading}=useAuth();if(loading)return <Loading/>;return <Navigate to={roleHomePath(user?.role)} replace/>;}
 // NOTE SỬA [03] Danh sách URL và component của từng màn hình.
 function AppRoutes(){return <Routes><Route path="/login" element={<AuthPage mode="login"/>}/><Route path="/register" element={<AuthPage mode="register"/>}/><Route path="/" element={<Home/>}/><Route element={<Protected/>}><Route path="/overview" element={<RolePage><Overview/></RolePage>}/><Route path="/pets" element={<RolePage><PetsPage/></RolePage>}/><Route path="/pets/:id" element={<RolePage><PetDetail/></RolePage>}/><Route path="/services" element={<RolePage><CustomerServices/></RolePage>}/><Route path="/book" element={<RolePage><Booking/></RolePage>}/><Route path="/my-appointments" element={<RolePage><MyAppointments/></RolePage>}/><Route path="/payments" element={<RolePage><CustomerPayments/></RolePage>}/><Route path="/profile" element={<Profile/>}/><Route path="/admin/team" element={<AdminOnly><Team/></AdminOnly>}/><Route path="/admin/accounts" element={<AdminOnly><Accounts/></AdminOnly>}/><Route path="/admin/payment-settings" element={<AdminOnly><Navigate to="/profile" replace/></AdminOnly>}/><Route path="/staff/dashboard" element={<StaffOnly><StaffDashboard/></StaffOnly>}/><Route path="/staff/appointments" element={<StaffOnly><AdminAppointments/></StaffOnly>}/><Route path="/admin/dashboard" element={<AdminOnly><AdminDashboard/></AdminOnly>}/><Route path="/admin/appointments" element={<AdminOnly><AdminAppointments/></AdminOnly>}/><Route path="/admin/customers" element={<AdminOnly><Customers/></AdminOnly>}/><Route path="/admin/catalog" element={<AdminOnly><Catalog/></AdminOnly>}/></Route><Route path="*" element={<Home/>}/></Routes>;}
 // NOTE SỬA [04] Toaster: vị trí và thời gian thông báo.

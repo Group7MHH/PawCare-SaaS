@@ -27,9 +27,7 @@ const router=Router();
 router.use(requireAuth,requireOrganization);
 const bankChangeLimit=rateLimit({windowMs:15*60*1000,limit:10,standardHeaders:'draft-7',legacyHeaders:false,
  message:{message:'Quá nhiều lần thay đổi thông tin ngân hàng. Vui lòng thử lại sau.'}});
-const select=`SELECT p.*,a.status AS appointment_status,a.staff_id AS staff_id,COALESCE(bundle.names,s.name) AS service_name,
- pet.name AS pet_name,u.full_name AS customer_name
- FROM payments p
+const paymentFrom=`FROM payments p
  JOIN appointments a ON a.id=p.appointment_id
  JOIN services s ON s.id=a.service_id
  JOIN pets pet ON pet.id=a.pet_id
@@ -39,6 +37,8 @@ const select=`SELECT p.*,a.status AS appointment_status,a.staff_id AS staff_id,C
   FROM appointment_services aps JOIN services svc ON svc.id=aps.service_id
   WHERE aps.appointment_id=a.id
  ) bundle ON TRUE`;
+const select=`SELECT p.*,a.status AS appointment_status,a.staff_id AS staff_id,COALESCE(bundle.names,s.name) AS service_name,
+ pet.name AS pet_name,u.full_name AS customer_name ${paymentFrom}`;
 async function loadPayment(id:number,org:number,db:DB){
  const [payment]=await rows<PaymentRow>(`${select} WHERE p.appointment_id=? AND p.organization_id=?`,[id,org],db);
  if(!payment)throw new HttpError(404,'Không tìm thấy thông tin thanh toán cho lịch hẹn');
@@ -103,14 +103,12 @@ router.get('/',requireRole('customer','admin'),asyncRoute(async(req,res)=>{
  }
  const search=String(req.query.search||'').trim().slice(0,80);
  if(search){
-  where+=' AND (p.payment_reference ILIKE ? OR pet.name ILIKE ? OR s.name ILIKE ?)';
+  where+=' AND (p.payment_reference ILIKE ? OR pet.name ILIKE ? OR COALESCE(bundle.names,s.name) ILIKE ?)';
   const pattern='%'+search+'%';
   params.push(pattern,pattern,pattern);
  }
- const fromTable=`FROM payments p JOIN appointments a ON a.id=p.appointment_id
-  JOIN services s ON s.id=a.service_id
-  JOIN pets pet ON pet.id=a.pet_id`;
- const [count]=await rows<{total:number}>(`SELECT COUNT(*)::int AS total ${fromTable} WHERE ${where}`,params);
+ // Count and page use the same service-name snapshot, including all services in a bundle.
+ const [count]=await rows<{total:number}>(`SELECT COUNT(*)::int AS total ${paymentFrom} WHERE ${where}`,params);
  const items=await rows<PaymentRow>(`${select} WHERE ${where}
   ORDER BY p.created_at DESC,p.id DESC LIMIT ? OFFSET ?`,[...params,limit,(page-1)*limit]);
  // Summary covers the authorized ledger, not just the selected page or filter.
