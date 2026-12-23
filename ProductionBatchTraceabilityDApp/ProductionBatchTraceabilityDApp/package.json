@@ -1,0 +1,20 @@
+{
+  "name": "production-batch-traceability-dapp",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "compile": "hardhat compile",
+    "node": "hardhat node",
+    "deploy": "hardhat run scripts/deploy.js --network localhost",
+    "test": "hardhat test",
+    "frontend": "vite --host 127.0.0.1"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "5.0.0",
+    "hardhat": "2.26.3",
+    "vite": "6.0.7"
+  },
+  "dependencies": {
+    "ethers": "6.13.4"
+  }
+}
