@@ -5,7 +5,7 @@
  * Tra cứu toàn dự án: docs/CODE_MAP.md.
  */
 import {createContext,useContext,useEffect,useState,type ReactNode} from 'react';
-import {api,json,type User} from './api';
+import {api,json,roleHomePath,type User} from './api';
 import {useQueryClient} from '@tanstack/react-query';
 import {useNavigate} from 'react-router-dom';
 type AuthContextType={user:User|null;loading:boolean;login:(email:string,password:string)=>Promise<void>;register:(data:{full_name:string;email:string;password:string;phone?:string})=>Promise<void>;logout:()=>Promise<void>;updateUser:(user:User)=>void;selectOrganization:(id:number)=>Promise<void>};
@@ -32,9 +32,9 @@ export function AuthProvider({children}:{children:ReactNode}){
   document.addEventListener('visibilitychange',onVisibility);
   return()=>{active=false;window.removeEventListener('focus',refresh);document.removeEventListener('visibilitychange',onVisibility);};
 },[queryClient]);
- const login=async(email:string,password:string)=>{const data=await api<{user:User}>('/auth/login',json('POST',{email,password}));setUser(data.user);queryClient.clear();navigate(data.user.role==='customer'?'/overview':data.user.role==='staff'?'/staff/dashboard':'/admin/dashboard');};
+ const login=async(email:string,password:string)=>{const data=await api<{user:User}>('/auth/login',json('POST',{email,password}));setUser(data.user);queryClient.clear();navigate(roleHomePath(data.user.role));};
  const register=async(data:{full_name:string;email:string;password:string;phone?:string})=>{const result=await api<{user:User}>('/auth/register',json('POST',data));setUser(result.user);queryClient.clear();navigate('/overview');};
- const selectOrganization=async(id:number)=>{const data=await api<{user:User}>('/auth/select-organization',json('POST',{organization_id:id}));setUser(data.user);queryClient.clear();navigate(data.user.role==='customer'?'/overview':data.user.role==='staff'?'/staff/dashboard':'/admin/dashboard');};
+ const selectOrganization=async(id:number)=>{const data=await api<{user:User}>('/auth/select-organization',json('POST',{organization_id:id}));setUser(data.user);queryClient.clear();navigate(roleHomePath(data.user.role));};
  const logout=async()=>{await api('/auth/logout',json('POST'));setUser(null);queryClient.clear();navigate('/login');};
  return <AuthContext.Provider value={{user,loading,login,register,logout,updateUser:(next)=>{setUser(next);queryClient.clear();},selectOrganization}}>{children}</AuthContext.Provider>;
 }

@@ -86,6 +86,40 @@ test('Full PostgreSQL migration smoke test with immutable service/payment histor
    const first=(await db.query("INSERT INTO payments(organization_id,appointment_id,customer_id,amount,method,payment_reference,bank_transaction_reference,status) VALUES($1,$2,$3,$4,'bank_transfer',$5,$6,'paid') RETURNING id",
     [org,a,customer,200000,'PC_TEST_01','BANK_REF_001'])).rows[0].id;
    assert.ok(first);
+   // Exercise the actual compiled payment route against the isolated schema,
+   // including a renamed secondary service and the original booked name.
+   await db.query('UPDATE services SET name=$1 WHERE id=$2',['Vệ sinh tai mới',second]);
+   const previousDatabaseUrl=process.env.DATABASE_URL;
+   const routeUrl=new URL(process.env.TEST_DATABASE_URL);
+   routeUrl.searchParams.set('options','-c search_path='+schema+' -c timezone=UTC');
+   process.env.DATABASE_URL=routeUrl.toString();
+   const {pool}=await import('../backend/dist/lib/db.js');
+   try{
+    const {default:express}=await import('express');
+    const {default:request}=await import('supertest');
+    const {default:payments}=await import('../backend/dist/routes/payments.js');
+    const {handleError}=await import('../backend/dist/lib/http.js');
+    const app=express();
+    app.use((req,_res,next)=>{
+     req.user={id:customer,role:'customer',organization_id:org};
+     next();
+    });
+    app.use('/payments',payments);
+    app.use(handleError);
+    for(const search of ['Tắm và vệ sinh','Vệ sinh tai','Tắm và vệ sinh + Vệ sinh tai','PC_TEST_01']){
+     const response=await request(app).get('/payments').query({search,limit:1});
+     assert.equal(response.status,200);
+     assert.equal(response.body.total,1,search);
+     assert.equal(response.body.items[0].service_name,'Tắm và vệ sinh + Vệ sinh tai');
+    }
+    const renamed=await request(app).get('/payments').query({search:'Vệ sinh tai mới'});
+    assert.equal(renamed.status,200);
+    assert.equal(renamed.body.total,0,'Search uses the booked name rather than the current catalog');
+   }finally{
+    await pool.end();
+    if(previousDatabaseUrl===undefined)delete process.env.DATABASE_URL;
+    else process.env.DATABASE_URL=previousDatabaseUrl;
+   }
    const awaiting=await newAppointment(4);
    await db.query("INSERT INTO payments(organization_id,appointment_id,customer_id,amount,method,status,payment_reference) VALUES($1,$2,$3,$4,'bank_transfer','awaiting_payment',$5)",
      [org,awaiting,customer,200000,'PC_TEST_WAIT']);

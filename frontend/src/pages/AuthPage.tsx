@@ -12,13 +12,13 @@ import {AuthIntroduction} from '../components/auth/AuthIntroduction';
 import {AuthFormHeader} from '../components/auth/AuthFormHeader';
 import {toast} from 'react-hot-toast';
 import {useAuth} from '../lib/auth';
-import {errorMessage} from '../lib/api';
+import {errorMessage,roleHomePath} from '../lib/api';
 export function AuthPage({mode}:{mode:'login'|'register'}){
  const {user,loading,login,register}=useAuth();
  const [busy,setBusy]=useState(false),[visible,setVisible]=useState(false);
  const [form,setForm]=useState({full_name:'',email:'',password:'',phone:''});
  if(loading)return <div className="auth-loading" role="status"><LoaderCircle size={24} className="spin"/>Đang tải...</div>;
- if(user)return <Navigate to={user.role==='customer'?'/overview':user.role==='staff'?'/staff/dashboard':'/admin/dashboard'} replace/>;
+ if(user)return <Navigate to={roleHomePath(user.role)} replace/>;
  const isLogin=mode==='login';
  async function submit(e:FormEvent){e.preventDefault();setBusy(true);try{if(isLogin)await login(form.email,form.password);else await register(form);toast.success(isLogin?'Đăng nhập thành công':'Tạo tài khoản thành công');}catch(err){toast.error(errorMessage(err));}finally{setBusy(false);}}
  return <div className="auth-shell">

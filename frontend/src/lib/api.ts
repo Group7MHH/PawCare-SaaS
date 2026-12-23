@@ -5,6 +5,9 @@
  * Tra cứu toàn dự án: docs/CODE_MAP.md.
  */
 export type Role='customer'|'staff'|'admin';
+export function roleHomePath(role?:Role):string {
+ return role==='customer'?'/overview':role==='staff'?'/staff/dashboard':role==='admin'?'/admin/dashboard':'/login';
+}
 export type User={id:number;full_name:string;email:string;role:Role;phone?:string|null;address?:string|null;organization_id:number|null;organization_name:string|null};
 export type Pet={id:number;owner_id:number;owner_name?:string;name:string;species:'dog'|'cat'|'other';breed:string|null;gender:string;birthday:string|null;weight_kg:number|null;color:string|null;notes:string|null;record_count?:number};
 export type CareRecord={id:number;pet_id:number;title:string;record_type:string;care_date:string;description:string|null;next_due_date:string|null;service_names_snapshot?:string|null;appointment_id?:number|null;created_by_user_id?:number|null};
