@@ -42,7 +42,7 @@ export function Accounts(){
  const close=()=>{setSelected(null);setAdminPassword('');setConfirmRole(false);setConfirmDelete(false);setConfirmationEmail('');};
  const roleChange=useMutation({
   mutationFn:()=>api<{message:string}>('/accounts/'+selected!.id+'/role',json('PATCH',{
-   role:'customer',admin_password:adminPassword
+   role:selected!.role==='customer'?'staff':'customer',admin_password:adminPassword
   })),
   onSuccess:data=>{
    toast.success(data.message);
@@ -50,6 +50,7 @@ export function Accounts(){
    qc.invalidateQueries({queryKey:['members']});
    qc.invalidateQueries({queryKey:['staff']});
    qc.invalidateQueries({queryKey:['dashboard']});
+   qc.invalidateQueries({queryKey:['customers']});
    setAdminPassword('');
    close();
   },
@@ -85,6 +86,7 @@ export function Accounts(){
  });
  const canManage=selected&&selected.id!==user?.id&&selected.role!=='admin';
  const isBusy=roleChange.isPending||deleteAccount.isPending;
+ const isPromoting=selected?.role==='customer';
  return <>
   <AccountsHeader/>
   <Panel title="Danh sách tài khoản" sub="Mật khẩu được lưu an toàn bằng mã băm. Admin không thể truy cập hay thay đổi mật khẩu người dùng.">
@@ -107,18 +109,18 @@ export function Accounts(){
   {selected&&<Modal title="Quản lý tài khoản" wide onClose={close}>
    <div className="pc-account-detail">
     <div className="pc-account-summary"><strong>{selected.full_name}</strong><span>{selected.email} · {roles[selected.role]}</span></div>
-     {selected.role==='staff'&&<div className="pc-account-reset pc-account-role">
+     {(selected.role==='staff'||isPromoting)&&<div className="pc-account-reset pc-account-role">
       <div className="pc-account-reset-title"><UserCheck size={20}/><div>
-       <strong>Thu hồi quyền Staff</strong>
-       <p>Đưa tài khoản về Customer. Không thể thu hồi nếu còn lịch chăm sóc chưa hoàn thành.</p>
+       <strong>{isPromoting?'Thêm tài khoản này làm nhân viên':'Thu hồi quyền Staff'}</strong>
+       <p>{isPromoting?'Chuyển tài khoản Customer sang Staff trong cửa hàng. Dữ liệu hiện có được giữ nguyên.':'Đưa tài khoản về Customer. Không thể thu hồi nếu còn lịch chăm sóc chưa hoàn thành.'}</p>
       </div></div>
-      {!confirmRole?<button type="button" className="button button-secondary" disabled={!canManage||isBusy||!selected.is_active} onClick={()=>{setConfirmRole(true);setConfirmDelete(false);setAdminPassword('');}}>Thu hồi quyền Staff</button>:
+      {!confirmRole?<button type="button" className="button button-secondary" disabled={!canManage||isBusy||!selected.is_active} onClick={()=>{setConfirmRole(true);setConfirmDelete(false);setAdminPassword('');}}>{isPromoting?'Thêm làm nhân viên':'Thu hồi quyền Staff'}</button>:
        <div className="pc-account-confirm">
-        <p>Xác nhận <strong>thu hồi quyền Staff</strong> của <strong>{selected.full_name}</strong>. Người dùng sẽ cần đăng nhập lại.</p>
+        <p>Xác nhận <strong>{isPromoting?'cấp quyền Staff':'thu hồi quyền Staff'}</strong> cho <strong>{selected.full_name}</strong>. Người dùng sẽ cần đăng nhập lại.</p>
         <Field label="Mật khẩu Admin để xác minh"><input type="password" autoComplete="off" value={adminPassword} onChange={e=>setAdminPassword(e.target.value)}/></Field>
         <div className="pc-account-actions">
          <button type="button" className="button button-secondary" onClick={()=>{setConfirmRole(false);setAdminPassword('');}}>Hủy</button>
-         <button type="button" className="button button-primary" disabled={!adminPassword||isBusy} onClick={()=>roleChange.mutate()}>Xác nhận thu hồi quyền</button>
+         <button type="button" className="button button-primary" disabled={!canManage||!selected.is_active||!adminPassword||isBusy} onClick={()=>roleChange.mutate()}>{isPromoting?'Xác nhận thêm nhân viên':'Xác nhận thu hồi quyền'}</button>
         </div>
        </div>}
      </div>}

@@ -14,15 +14,16 @@ test('Permanent service deletion protects active and bundled bookings',()=>{
  assert.ok(api.includes("UPDATE care_records SET appointment_id=NULL"));
 });
 
-test('Admin can delete Staff and revoke Staff role without granting new Staff access',()=>{
+test('Admin can delete Staff, grant Staff to Customer and revoke Staff role',()=>{
  const api=read('backend/src/routes/accounts.ts');
  assert.ok(api.includes("DELETE FROM appointments WHERE customer_id=? OR staff_id=?"));
  assert.ok(api.includes('expected_appointments!==impact.appointments'));
  assert.ok(!api.includes('dependencies.appointments>0||dependencies.care_records>0'));
  assert.ok(!api.includes('if(billing.total>0)'));
- assert.ok(api.includes("role:z.literal('customer')"));
+ assert.ok(api.includes("role:z.enum(['customer','staff'])"));
  assert.ok(api.includes("account.role!=='staff'"));
- assert.ok(!api.includes("if(data.role==='staff')"));
+ assert.ok(api.includes("if(data.role==='staff')"));
+ assert.ok(api.includes("account.role!=='customer'"));
 });
 test('Overdue bookings can be rescheduled by Admin, preserving time validation and capacity',()=>{
  const api=read('backend/src/routes/appointments.ts');

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const read=(path)=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 
-test('account endpoints restrict viewing, revocation, and deletion to Admin',()=>{
+test('account endpoints restrict viewing, role changes, and deletion to Admin',()=>{
  const routes=read('backend/src/routes/accounts.ts');
  const entry=read('backend/src/index.ts');
  assert.match(routes,/router\.use\(requireAuth,requireRole\('admin'\)\)/);
@@ -22,14 +22,15 @@ test('Admin cannot read existing passwords or reset another account password',()
  assert.doesNotMatch(routes,/temporary_password:temporaryPassword/);
  assert.doesNotMatch(routes,/account\.password\.reset/);
 });
-test('revocation requires Admin password, logs changes and revokes sessions',()=>{
+test('role changes require Admin password, log changes and revoke sessions',()=>{
  const route=read('backend/src/routes/accounts.ts');
  assert.match(route,/DELETE FROM sessions WHERE user_id=\?/);
  assert.match(route,/account\.role\.changed/);
  assert.match(route,/Cache-Control','no-store/);
  assert.match(route,/target===req\.user!\.id/);
  assert.match(route,/account\.role==='admin'/);
- assert.match(route,/role:z\.literal\('customer'\)/);
+ assert.ok(route.includes("role:z.enum(['customer','staff'])"));
+ assert.match(route,/await confirmAdmin\(req\.user!\.id,data\.admin_password\)/);
 });
 test('navigation hides account tools from non-admin roles',()=>{
  const main=read('frontend/src/main.tsx'),layout=read('frontend/src/components/Layout.tsx'),page=read('frontend/src/pages/Accounts.tsx');

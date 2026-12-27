@@ -1,6 +1,6 @@
 /**
  * NOTE SỬA - ADMIN | API QUẢN LÝ TÀI KHOẢN
- * - GET danh sách, xem tác động trước khi xóa, thu hồi quyền và xóa. Tìm router theo method/path tương ứng. Giao diện pages/Accounts.tsx. Giữ xác thực mật khẩu Admin, kiểm tra giao dịch, transaction và audit.
+ * - GET danh sách, xem tác động trước khi xóa, cấp/thu hồi quyền Staff và xóa. Tìm router theo method/path tương ứng. Giao diện pages/Accounts.tsx. Giữ xác thực mật khẩu Admin, kiểm tra giao dịch, transaction và audit.
  * Điểm tìm nhanh trong file (method và path): GET /accounts | GET /accounts/:id/delete-preview | DELETE /accounts/:id | PATCH /accounts/:id/role.
  * Tra cứu: docs/CODE_MAP.md.
  */
@@ -147,7 +147,7 @@ router.delete('/accounts/:id',sensitiveLimit,asyncRoute(async(req,res)=>{
 
 router.patch('/accounts/:id/role',sensitiveLimit,asyncRoute(async(req,res)=>{
  const target=idParam(req.params.id);
- const data=parse(adminProof.extend({role:z.literal('customer')}).strict(),req.body);
+ const data=parse(adminProof.extend({role:z.enum(['customer','staff'])}).strict(),req.body);
  if(target===req.user!.id)throw new HttpError(403,'Không thể tự thay đổi quyền của mình');
  await confirmAdmin(req.user!.id,data.admin_password);
  const organization=orgId(req);
@@ -158,8 +158,14 @@ router.patch('/accounts/:id/role',sensitiveLimit,asyncRoute(async(req,res)=>{
   if(!account)throw new HttpError(404,'Không tìm thấy tài khoản');
   if(account.role==='admin')throw new HttpError(403,'Không được thay đổi quyền Admin');
   if(account.role===data.role)throw new HttpError(409,'Tài khoản đã có quyền này');
-  if(!account.is_active)throw new HttpError(409,'Tài khoản đang bị khóa, không thể thu hồi quyền');
-  if(account.role!=='staff')throw new HttpError(409,'Chỉ có thể thu hồi quyền Staff của nhân viên');
+  if(!account.is_active)throw new HttpError(409,data.role==='staff'?'Tài khoản đang bị khóa, không thể cấp quyền Staff':'Tài khoản đang bị khóa, không thể thu hồi quyền');
+  if(data.role==='staff'){
+   if(account.role!=='customer')throw new HttpError(409,'Chỉ có thể cấp quyền Staff cho tài khoản Customer');
+   // Create or reactivate the store membership, keeping any existing staff profile and history.
+   await exec(`INSERT INTO organization_members(organization_id,user_id,role,is_active) VALUES(?,?,'staff',TRUE)
+    ON CONFLICT(organization_id,user_id) DO UPDATE SET role=EXCLUDED.role,is_active=TRUE`,[organization,target],db);
+  }else{
+   if(account.role!=='staff')throw new HttpError(409,'Chỉ có thể thu hồi quyền Staff của nhân viên');
    // Do not strand ongoing bookings without an authorized staff member.
    const [busy]=await rows<{total:number}>(`SELECT COUNT(*)::int AS total
     FROM appointments WHERE staff_id=? AND status IN ('pending','confirmed','in_progress')`,[target],db);
@@ -167,6 +173,7 @@ router.patch('/accounts/:id/role',sensitiveLimit,asyncRoute(async(req,res)=>{
    // Leave membership for historical appointment FK, mark it unavailable for booking.
    await exec("UPDATE organization_members SET is_active=FALSE WHERE organization_id=? AND user_id=? AND role='staff'",
     [organization,target],db);
+  }
   await exec('UPDATE users SET role=? WHERE id=?',[data.role,target],db);
   await exec('DELETE FROM sessions WHERE user_id=?',[target],db);
   await exec(`INSERT INTO role_audit_logs(actor_id,organization_id,target_user_id,action,details)
@@ -176,7 +183,7 @@ router.patch('/accounts/:id/role',sensitiveLimit,asyncRoute(async(req,res)=>{
     ],db);
  });
  res.setHeader('Cache-Control','no-store');
- res.json({message:'Đã thu hồi quyền Staff. Tài khoản trở về Customer và cần đăng nhập lại.'});
+ res.json({message:data.role==='staff'?'Đã thêm tài khoản làm nhân viên. Người dùng cần đăng nhập lại.':'Đã thu hồi quyền Staff. Tài khoản trở về Customer và cần đăng nhập lại.'});
 }));
 
 export default router;
