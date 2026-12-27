@@ -1,0 +1,160 @@
+name: NFT07 - Performance testing
+on:
+  push:
+    branches: [nft07-test]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  nft07:
+    name: NFT07 - 100 authenticated requests / 10 workers
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: pawcare_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U test -d pawcare_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 15
+    env:
+      DATABASE_URL: postgresql://test:test@127.0.0.1:5432/pawcare_test
+      NODE_ENV: development
+      APP_ORIGIN: http://127.0.0.1:4000
+      PORT: '4000'
+      PG_POOL_MAX: '10'
+      SESSION_COOKIE_SECURE: 'false'
+      BOOTSTRAP_ADMIN: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Build backend
+        run: npm run build -w @petcare/api
+      - name: NFT07 - Measure actual API latency
+        shell: bash
+        run: |
+          set -euo pipefail
+          export DEV_SEED_PASSWORD="$(node -e "console.log(require('node:crypto').randomBytes(20).toString('hex'))")"
+          npm run db:seed
+          npm run start -w @petcare/api > /tmp/pawcare-nft07-api.log 2>&1 &
+          api_pid=$!
+          trap 'kill "$api_pid" 2>/dev/null || true' EXIT
+          ready=0
+          for i in $(seq 1 60); do
+            if curl -fsS --max-time 2 http://127.0.0.1:4000/api/health >/dev/null 2>&1; then
+              ready=1
+              break
+            fi
+            sleep 1
+          done
+          if [ "$ready" != 1 ]; then
+            cat /tmp/pawcare-nft07-api.log
+            exit 1
+          fi
+          node --input-type=module <<'JS'
+          import { performance } from 'node:perf_hooks';
+          import assert from 'node:assert/strict';
+          import { appendFileSync } from 'node:fs';
+
+          const origin = 'http://127.0.0.1:4000';
+          const login = await fetch(origin + '/api/auth/login', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json', Origin: origin},
+            body: JSON.stringify({
+              email: 'customer@pawcare.example.test',
+              password: process.env.DEV_SEED_PASSWORD
+            })
+          });
+          assert.equal(login.status, 200, 'Customer login failed');
+          const customer = await login.json();
+          assert.equal(customer.user.role, 'customer');
+          const cookie = login.headers.getSetCookie()
+            .find(v => v.startsWith('pawcare_session='))
+            ?.split(';', 1)[0];
+          assert.ok(cookie, 'Session cookie missing');
+          const headers = {Cookie: cookie, Accept: 'application/json'};
+          const catalog = await fetch(origin + '/api/services', {headers});
+          assert.equal(catalog.status, 200);
+          const service = (await catalog.json()).items.find(s => s.is_active && s.duration_minutes === 60);
+          assert.ok(service, 'Active 60-minute test service missing');
+          const date = new Date(Date.now() + 7 * 86400000);
+          if (date.getUTCDay() === 0) date.setUTCDate(date.getUTCDate() + 1);
+          const day = date.toISOString().slice(0, 10);
+          const endpoint = '/api/appointments/availability?date=' + day + '&service_ids=' + service.id;
+          const url = origin + endpoint;
+
+          const warmup = await fetch(url, {headers, cache: 'no-store', signal: AbortSignal.timeout(15000)});
+          assert.equal(warmup.status, 200, 'Warm-up failed');
+          const warmupData = await warmup.json();
+          assert.ok(warmupData.slots.some(s => s.available), 'No available slot in test fixture');
+          const times = [];
+          const statuses = {};
+          let errors = 0;
+          async function worker() {
+            for (let i = 0; i < 10; i++) {
+              const start = performance.now();
+              let valid = false;
+              let key;
+              try {
+                const r = await fetch(url, {headers, cache: 'no-store', signal: AbortSignal.timeout(15000)});
+                key = String(r.status);
+                const body = await r.json();
+                valid = r.status === 200 && Array.isArray(body.slots);
+              } catch (error) {
+                key = key || error.name;
+              }
+              times.push(performance.now() - start);
+              statuses[key] = (statuses[key] || 0) + 1;
+              if (!valid) errors++;
+            }
+          }
+          await Promise.all(Array.from({length: 10}, worker));
+          times.sort((a,b) => a-b);
+          const p95 = times[Math.ceil(times.length * 0.95) - 1];
+          const pass = times.length === 100 && p95 < 2000 && errors === 0;
+          const result = {
+            Requests: times.length,
+            Workers: 10,
+            P95_ms: Number(p95.toFixed(1)),
+            Max_ms: Number(Math.max(...times).toFixed(1)),
+            Errors: errors,
+            Error_rate_percent: errors / times.length * 100,
+            HTTP_statuses: JSON.stringify(statuses),
+            Result: pass ? 'PASS' : 'FAIL'
+          };
+          console.log('NFT07 - actual retest; GitHub Actions runner + local PostgreSQL 16 service');
+          console.log('Source base: 9ffa4f07cb6d42082fdc50263fb15a4fcd6d808d');
+          console.log('Data: fresh development seed; not Render/Neon deployment');
+          console.log('Endpoint:', endpoint);
+          console.log('Warm-up: HTTP 200, available slots confirmed');
+          console.table(result);
+          const summary = [
+            '## NFT07 - actual performance retest',
+            '',
+            'GitHub Actions runner, PostgreSQL 16 service on localhost, fresh demo data.',
+            'Source base: `9ffa4f07`. Customer session authenticated. One warm-up request excluded.',
+            'Threshold: p95 < 2,000 ms, zero errors, 100 requests / 10 concurrent workers.',
+            '',
+            '| Metric | Observed result |',
+            '|---|---:|',
+            ...Object.entries(result).map(([k,v]) => '| ' + k + ' | ' + v + ' |'),
+            '',
+            'Endpoint: `' + endpoint + '`',
+            'Measured UTC: ' + new Date().toISOString(),
+            'This is a new controlled test, not the original result or a production deployment benchmark.',
+            ''
+          ].join('\n');
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary);
+          if (!pass) process.exitCode = 1;
+          JS
